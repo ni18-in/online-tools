@@ -1,0 +1,715 @@
+---
+/**
+ * AboutContent.astro — Shared MD3, responsive, accessible About page body for EN/ES/FR.
+ */
+import { type Locale, LOCALE_BASE } from '../data/i18n';
+import { AUTHOR_NAME, AUTHOR_URL } from '../data/site';
+import { tools, TOOL_TRANSLATIONS, type ToolCategory } from '../data/tools';
+import { indexedPosts } from '../data/blogs';
+
+export interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const base = LOCALE_BASE[lang];
+
+const publicTools = tools.filter((t) => t.inSitemap !== false);
+const toolCount = publicTools.length;
+const guideCount = indexedPosts().length;
+
+const catCounts: Record<ToolCategory, number> = {
+  developer: publicTools.filter((t) => t.category === 'developer').length,
+  text: publicTools.filter((t) => t.category === 'text').length,
+  media: publicTools.filter((t) => t.category === 'media').length,
+  calculator: publicTools.filter((t) => t.category === 'calculator').length,
+  fun: publicTools.filter((t) => t.category === 'fun').length,
+};
+
+function toolLink(slug: string): { href: string; name: string } {
+  const t = tools.find((item) => item.slug === slug);
+  if (!t) return { href: `${base}tools/`, name: slug };
+  const locSlug = lang === 'es' && t.i18n?.es ? t.i18n.es : lang === 'fr' && t.i18n?.fr ? t.i18n.fr : t.slug;
+  const locName = lang === 'es' ? TOOL_TRANSLATIONS[slug]?.es?.name : lang === 'fr' ? TOOL_TRANSLATIONS[slug]?.fr?.name : undefined;
+  return { href: `${base}tools/${locSlug}/`, name: locName || t.name };
+}
+
+const featured = {
+  json: toolLink('json-visualizer-pro'),
+  jwt: toolLink('jwt-debugger'),
+  curl: toolLink('curl-to-code'),
+  text: toolLink('all-in-one-text-analyzer'),
+  diff: toolLink('online-text-compare'),
+  image: toolLink('free-online-image-utility-tool'),
+  pdf: toolLink('pdf-merger-splitter'),
+  heic: toolLink('heic-viewer'),
+  compound: toolLink('compound-interest-calculator'),
+  grade: toolLink('grade-calculator'),
+};
+
+const copy = {
+  en: {
+    eyebrow: '100% Client-Side • Free & Private',
+    title: 'About Online Tools',
+    subtitle: 'Fast, privacy-first browser utilities built to solve everyday developer, media, and calculation tasks without sign-ups or server uploads.',
+    ctaTools: 'Explore All Tools',
+    ctaBlogs: 'Read Technical Guides',
+    stats: [
+      { value: `${toolCount}+`, label: 'Browser Tools' },
+      { value: `${guideCount}`, label: 'Practical Guides' },
+      { value: '3', label: 'Languages (EN / ES / FR)' },
+      { value: '0', label: 'Server File Uploads' },
+    ],
+    missionHeading: 'Our Mission',
+    missionParagraphs: [
+      'Online Tools was built around a simple idea: everyday tasks like inspecting a JWT, comparing JSON payloads, merging PDFs, or converting images should never require installing bloated desktop software, creating an account, or trusting a remote server with sensitive files.',
+      'Every utility is engineered to open quickly, stay focused on one job, and run directly inside your web browser—on desktop, tablet, or phone.',
+    ],
+    privacyHeading: 'Privacy-First Architecture',
+    privacyParagraphs: [
+      'We take a zero-upload approach across our utilities. Inputs such as API tokens, source code, documents, photos, and screen recordings stay inside your browser memory using standard Web APIs.',
+      'With an offline-ready Service Worker and lightweight static pages, tools continue working smoothly even on slow or restricted connections.',
+    ],
+    offerHeading: 'What We Offer',
+    offerIntro: 'Browse utilities organized into focused categories:',
+    categories: [
+      {
+        key: 'developer',
+        title: `Developer Utilities (${catCounts.developer})`,
+        desc: 'Format JSON, debug JWTs locally, convert cURL commands, test regex patterns, and generate hashes.',
+        links: [featured.json, featured.jwt, featured.curl],
+      },
+      {
+        key: 'media',
+        title: `Media & Document Tools (${catCounts.media})`,
+        desc: 'Resize and compress images, view HEIC photos on any OS, and merge or split PDFs without uploading.',
+        links: [featured.image, featured.pdf, featured.heic],
+      },
+      {
+        key: 'text',
+        title: `Text & Content Tools (${catCounts.text})`,
+        desc: 'Analyze word and readability metrics, diff text side-by-side, and convert Markdown to Word.',
+        links: [featured.text, featured.diff],
+      },
+      {
+        key: 'calculator',
+        title: `Calculators & Everyday Utilities (${catCounts.calculator + catCounts.fun})`,
+        desc: 'Project compound interest, compute course grades, estimate fares, and try interactive tools.',
+        links: [featured.compound, featured.grade],
+      },
+    ],
+    whyHeading: 'Why People Choose Online Tools',
+    pillars: [
+      { title: 'Zero Server Uploads', desc: 'Processing happens locally in browser memory so confidential tokens, code, and files never leave your device.' },
+      { title: 'Instant & Lightweight', desc: 'Static pages with no login walls, no heavy framework bloat, and fast load times.' },
+      { title: 'Free Forever', desc: 'No subscriptions, paywalls, or arbitrary daily limits on core conversions and checks.' },
+      { title: 'Works Everywhere', desc: 'Responsive layouts tested across mobile phones, tablets, and desktop screens in light and dark themes.' },
+      { title: 'Focused Workflows', desc: 'Each tool solves one problem cleanly with sensible defaults, keyboard accessibility, and clear outputs.' },
+      { title: 'Multilingual Support', desc: 'Available in English, Spanish, and French with localized tools and technical guides.' },
+    ],
+    creatorHeading: 'About the Creator',
+    creatorBodyPrefix: 'Online Tools is created and maintained by',
+    creatorBodySuffix: ', a web developer based in Pune, India. What started as a personal collection of practical utilities has grown into a privacy-respecting suite used by developers, students, and creators worldwide.',
+    creatorLinkLabel: 'Connect on LinkedIn',
+    contactHeading: 'Feedback & Suggestions',
+    contactBody: 'Have an idea for a new utility, spotted a bug, or want to suggest an improvement? Send an email anytime:',
+    contactAria: 'Send email to contact@online-tools.ni18.in',
+  },
+  es: {
+    eyebrow: '100% en el Navegador • Gratis y Privado',
+    title: 'Acerca de Online Tools',
+    subtitle: 'Utilidades web rápidas y centradas en la privacidad para tareas de desarrollo, multimedia y cálculo, sin registros ni subidas a servidores.',
+    ctaTools: 'Explorar Herramientas',
+    ctaBlogs: 'Leer Guías Técnicas',
+    stats: [
+      { value: `${toolCount}+`, label: 'Herramientas Web' },
+      { value: `${guideCount}`, label: 'Guías Prácticas' },
+      { value: '3', label: 'Idiomas (EN / ES / FR)' },
+      { value: '0', label: 'Subidas al Servidor' },
+    ],
+    missionHeading: 'Nuestra Misión',
+    missionParagraphs: [
+      'Online Tools nació con una idea clara: tareas cotidianas como depurar un JWT, comparar JSON, unir archivos PDF o convertir imágenes no deberían exigir software pesado, cuentas obligatorias ni enviar archivos privados a servidores externos.',
+      'Cada utilidad está diseñada para abrirse al instante, enfocarse en una tarea concreta y funcionar directamente en tu navegador desde cualquier dispositivo.',
+    ],
+    privacyHeading: 'Arquitectura Centrada en la Privacidad',
+    privacyParagraphs: [
+      'Aplicamos un enfoque de cero subidas en todas nuestras utilidades. Tus tokens de API, código, documentos, fotos y grabaciones permanecen en la memoria local de tu navegador.',
+      'Gracias a páginas estáticas ligeras y soporte sin conexión mediante Service Worker, las herramientas siguen respondiendo rápido incluso con conexiones limitadas.',
+    ],
+    offerHeading: 'Qué Ofrecemos',
+    offerIntro: 'Explora nuestras utilidades organizadas por categoría:',
+    categories: [
+      {
+        key: 'developer',
+        title: `Utilidades de Desarrollo (${catCounts.developer})`,
+        desc: 'Formatea JSON, inspecciona tokens JWT en local, convierte comandos cURL, prueba regex y calcula hashes.',
+        links: [featured.json, featured.jwt, featured.curl],
+      },
+      {
+        key: 'media',
+        title: `Multimedia y Documentos (${catCounts.media})`,
+        desc: 'Redimensiona y comprime imágenes, abre fotos HEIC sin instalar apps y une o divide PDFs en privado.',
+        links: [featured.image, featured.pdf, featured.heic],
+      },
+      {
+        key: 'text',
+        title: `Texto y Contenido (${catCounts.text})`,
+        desc: 'Analiza densidad y palabras, compara textos lado a lado y convierte Markdown a Word.',
+        links: [featured.text, featured.diff],
+      },
+      {
+        key: 'calculator',
+        title: `Calculadoras y Ocio (${catCounts.calculator + catCounts.fun})`,
+        desc: 'Proyecta interés compuesto, calcula calificaciones y utiliza herramientas interactivas.',
+        links: [featured.compound, featured.grade],
+      },
+    ],
+    whyHeading: 'Por Qué Elegir Online Tools',
+    pillars: [
+      { title: 'Cero Subidas', desc: 'Todo el procesamiento ocurre localmente en tu navegador para proteger tus credenciales, código y archivos.' },
+      { title: 'Rápido y Ligero', desc: 'Páginas estáticas sin muros de registro ni sobrecarga innecesaria.' },
+      { title: 'Gratis Siempre', desc: 'Sin suscripciones ni límites diarios artificiales en conversiones y análisis.' },
+      { title: 'Funciona en Todo Dispositivo', desc: 'Diseño adaptable probado en móviles, tabletas y escritorio en modo claro y oscuro.' },
+      { title: 'Flujos Claros', desc: 'Cada herramienta resuelve un problema concreto con acceso por teclado y resultados inmediatos.' },
+      { title: 'Soporte Multilingüe', desc: 'Disponible en inglés, español y francés con herramientas y guías traducidas.' },
+    ],
+    creatorHeading: 'Sobre el Creador',
+    creatorBodyPrefix: 'Online Tools es creado y mantenido por',
+    creatorBodySuffix: ', desarrollador web afincado en Pune, India. Lo que comenzó como una colección personal de utilidades prácticas hoy ayuda a desarrolladores, estudiantes y creadores en todo el mundo.',
+    creatorLinkLabel: 'Conectar en LinkedIn',
+    contactHeading: 'Preguntas y Sugerencias',
+    contactBody: '¿Tienes una idea para una nueva herramienta o encontraste algún error? Escríbenos cuando quieras:',
+    contactAria: 'Enviar correo a contact@online-tools.ni18.in',
+  },
+  fr: {
+    eyebrow: '100% Côté Client • Gratuit & Privé',
+    title: 'À propos d’Outils en Ligne',
+    subtitle: 'Des utilitaires web rapides et respectueux de la vie privée pour le développement, les médias et le calcul, sans inscription ni téléversement.',
+    ctaTools: 'Explorer les Outils',
+    ctaBlogs: 'Lire les Guides',
+    stats: [
+      { value: `${toolCount}+`, label: 'Outils Web' },
+      { value: `${guideCount}`, label: 'Guides Pratiques' },
+      { value: '3', label: 'Langues (EN / ES / FR)' },
+      { value: '0', label: 'Envois Serveur' },
+    ],
+    missionHeading: 'Notre Mission',
+    missionParagraphs: [
+      'Outils en Ligne repose sur une idée simple : inspecter un JWT, comparer du JSON, fusionner des PDF ou convertir des images ne devrait jamais nécessiter de logiciel lourd, de compte utilisateur ou d’envoi vers un serveur tiers.',
+      'Chaque outil est conçu pour s’ouvrir instantanément, aller à l’essentiel et fonctionner directement dans votre navigateur sur ordinateur, tablette ou mobile.',
+    ],
+    privacyHeading: 'Architecture Axée sur la Confidentialité',
+    privacyParagraphs: [
+      'Nous appliquons une approche sans aucun téléversement. Vos jetons d’API, codes sources, documents, photos et captures restent exclusivement dans la mémoire locale de votre navigateur.',
+      'Grâce à des pages statiques légères et un Service Worker hors ligne, les outils restent fluides même avec une connexion limitée.',
+    ],
+    offerHeading: 'Ce Que Nous Proposons',
+    offerIntro: 'Découvrez nos utilitaires regroupés par catégorie :',
+    categories: [
+      {
+        key: 'developer',
+        title: `Outils Développeur (${catCounts.developer})`,
+        desc: 'Formatez du JSON, décodez des JWT localement, convertissez cURL, testez vos regex et calculez des hash.',
+        links: [featured.json, featured.jwt, featured.curl],
+      },
+      {
+        key: 'media',
+        title: `Médias et Documents (${catCounts.media})`,
+        desc: 'Redimensionnez et compressez des images, ouvrez des photos HEIC et fusionnez ou divisez des PDF localement.',
+        links: [featured.image, featured.pdf, featured.heic],
+      },
+      {
+        key: 'text',
+        title: `Texte et Contenu (${catCounts.text})`,
+        desc: 'Analysez la lisibilité, comparez des textes côte à côte et convertissez du Markdown en Word.',
+        links: [featured.text, featured.diff],
+      },
+      {
+        key: 'calculator',
+        title: `Calculatrices et Utilitaires (${catCounts.calculator + catCounts.fun})`,
+        desc: 'Simulez des intérêts composés, calculez vos notes et testez nos outils interactifs.',
+        links: [featured.compound, featured.grade],
+      },
+    ],
+    whyHeading: 'Pourquoi Choisir Outils en Ligne',
+    pillars: [
+      { title: 'Zéro Envoi Serveur', desc: 'Tout le traitement s’exécute localement dans le navigateur afin de protéger vos identifiants et fichiers.' },
+      { title: 'Rapide et Léger', desc: 'Pages statiques sans inscription ni scripts superflus pour un chargement immédiat.' },
+      { title: 'Gratuit Sans Limite', desc: 'Aucun abonnement ni quota quotidien artificiel sur les conversions et analyses.' },
+      { title: 'Adapté à Tous Écrans', desc: 'Interfaces réactives testées sur mobile, tablette et ordinateur, en mode clair comme sombre.' },
+      { title: 'Flux Épurés', desc: 'Chaque outil répond à un besoin précis avec navigation clavier et résultats instantanés.' },
+      { title: 'Multilingue', desc: 'Disponible en anglais, espagnol et français avec outils et guides localisés.' },
+    ],
+    creatorHeading: 'À propos du Créateur',
+    creatorBodyPrefix: 'Outils en Ligne est conçu et maintenu par',
+    creatorBodySuffix: ', développeur web basé à Pune, en Inde. Né d’une collection personnelle d’utilitaires pratiques, le projet aide aujourd’hui développeurs, étudiants et créateurs à travers le monde.',
+    creatorLinkLabel: 'Profil LinkedIn',
+    contactHeading: 'Questions et Suggestions',
+    contactBody: 'Une idée de nouvel outil, un bug à signaler ou une suggestion d’amélioration ? Écrivez-nous à tout moment :',
+    contactAria: 'Envoyer un e-mail à contact@online-tools.ni18.in',
+  },
+}[lang];
+
+const ICONS: Record<string, string> = {
+  developer: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />',
+  media: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />',
+  text: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />',
+  calculator: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />',
+};
+---
+
+<div class="about-shell">
+  <header class="about-hero">
+    <span class="about-eyebrow">{copy.eyebrow}</span>
+    <h1>{copy.title}</h1>
+    <p class="about-subtitle">{copy.subtitle}</p>
+    <div class="about-actions">
+      <a href={`${base}tools/`} class="btn-primary">
+        {copy.ctaTools}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </a>
+      <a href={`${base}blogs/`} class="btn-tonal">{copy.ctaBlogs}</a>
+    </div>
+  </header>
+
+  <ul class="stats-grid" role="list">
+    {copy.stats.map((s) => (
+      <li class="stat-card">
+        <span class="stat-value">{s.value}</span>
+        <span class="stat-label">{s.label}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="split-grid">
+    <section class="surface-card">
+      <h2>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+        </svg>
+        {copy.missionHeading}
+      </h2>
+      {copy.missionParagraphs.map((p) => <p>{p}</p>)}
+    </section>
+
+    <section class="surface-card">
+      <h2>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.75 1.75L15 10.5" />
+        </svg>
+        {copy.privacyHeading}
+      </h2>
+      {copy.privacyParagraphs.map((p) => <p>{p}</p>)}
+    </section>
+  </div>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>{copy.offerHeading}</h2>
+      <p>{copy.offerIntro}</p>
+    </div>
+    <div class="category-grid">
+      {copy.categories.map((cat) => (
+        <article class="cat-card">
+          <div class="cat-card-head">
+            <span class="cat-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" set:html={ICONS[cat.key]} />
+            </span>
+            <h3>{cat.title}</h3>
+          </div>
+          <p>{cat.desc}</p>
+          <ul class="cat-links" role="list">
+            {cat.links.map((item) => (
+              <li><a href={item.href}>{item.name}</a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>{copy.whyHeading}</h2>
+    </div>
+    <ul class="pillars-grid" role="list">
+      {copy.pillars.map((pillar) => (
+        <li class="pillar-card">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="split-grid">
+    <section class="surface-card">
+      <h2>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        {copy.creatorHeading}
+      </h2>
+      <p>
+        {copy.creatorBodyPrefix}{' '}
+        <strong>{AUTHOR_NAME}</strong>{copy.creatorBodySuffix}
+      </p>
+      <p class="card-action-row">
+        <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" class="inline-link">
+          {copy.creatorLinkLabel} &nearr;
+        </a>
+      </p>
+    </section>
+
+    <section class="surface-card contact-card">
+      <h2>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+        </svg>
+        {copy.contactHeading}
+      </h2>
+      <p>{copy.contactBody}</p>
+      <p class="card-action-row">
+        <a href="mailto:contact@online-tools.ni18.in" class="btn-tonal" aria-label={copy.contactAria}>
+          contact@online-tools.ni18.in
+        </a>
+      </p>
+    </section>
+  </div>
+</div>
+
+<style>
+  .about-shell {
+    max-inline-size: 1000px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4vw, 40px);
+    min-inline-size: 0;
+  }
+
+  .about-hero {
+    text-align: center;
+    padding-block: clamp(12px, 3vw, 28px) clamp(4px, 1vw, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .about-hero h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.25rem + 3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .about-subtitle {
+    margin: 0;
+    max-inline-size: 62ch;
+    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    justify-content: center;
+    gap: 12px;
+    margin-block-start: 6px;
+  }
+
+  .btn-primary,
+  .btn-tonal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .btn-tonal:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    transform: translateY(-1px);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stat-card {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    min-inline-size: 0;
+  }
+
+  .stat-value {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--md-sys-color-primary);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 18px;
+  }
+
+  .surface-card {
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    padding: clamp(20px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-inline-size: 0;
+  }
+
+  .surface-card h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .surface-card h2 svg {
+    color: var(--md-sys-color-primary);
+    flex-shrink: 0;
+  }
+
+  .surface-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .card-action-row {
+    margin-block-start: auto;
+    padding-block-start: 4px;
+  }
+
+  .inline-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--md-sys-color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.97rem;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-inline-size: 0;
+  }
+
+  .cat-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cat-icon-wrap {
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 10px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cat-card h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.3;
+  }
+
+  .cat-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .cat-links {
+    margin: auto 0 0;
+    padding: 6px 0 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .cat-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .cat-links a:hover {
+    text-decoration: underline;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar-card {
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 18px;
+    min-inline-size: 0;
+  }
+
+  .pillar-card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .pillar-card p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  @media (pointer: coarse) {
+    .cat-links a {
+      min-block-size: 44px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .about-eyebrow,
+    .stat-card,
+    .surface-card,
+    .cat-card,
+    .pillar-card,
+    .btn-primary,
+    .btn-tonal {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

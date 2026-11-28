@@ -1,15 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import AboutContent from '../../../components/AboutContent.astro';
 import type { Props as SeoProps } from '../../../components/Seo.astro';
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, AUTHOR_PERSON_SCHEMA, AUTHOR_URL } from '../../../data/site';
-import body from '../../../components/legacy/fr/about/body.html?raw';
-import css from '../../../components/legacy/fr/about/styles.css?raw';
-import '../../../styles/tw-preflight-scoped.css';
 
 const seo: SeoProps = {
   title: 'À propos de nous – Outils en Ligne',
-  description: 'Découvrez la mission de NI18 Outils en Ligne : fournir des utilitaires web gratuits, simples et utiles directement dans votre navigateur.',
-  keywords: 'à propos, outils en ligne, utilitaires web gratuits, mission, Nitin Kanade, ni18',
+  description: 'Découvrez la mission de NI18 Outils en Ligne : des utilitaires web gratuits, privés et locaux directement dans votre navigateur.',
+  keywords: 'à propos, outils en ligne, utilitaires web gratuits, confidentialité, mission, Nitin Kanade, ni18',
   canonical: `${SITE_URL}/fr/about/`,
   hreflang: [
     { hreflang: 'en', href: `${SITE_URL}/about/` },
@@ -30,11 +28,17 @@ const seo: SeoProps = {
       mainEntity: AUTHOR_PERSON_SCHEMA,
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, founder: AUTHOR_PERSON_SCHEMA, sameAs: [AUTHOR_URL] },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/fr/` },
+        { '@type': 'ListItem', position: 2, name: 'À propos' },
+      ],
+    },
   ],
 };
 ---
-<BaseLayout seo={seo} lang="fr" current="about" altLinks={{ en: `${SITE_URL}/about/`, es: `${SITE_URL}/es/about/` }}>
-  <div class="page-island legacy-tw" set:html={body} />
-</BaseLayout>
-<style is:global set:html={css}></style>
-<style>:global(.page-island.legacy-tw){background:#f8fafc;color:#0f172a;}</style>
+<PageLayout seo={seo} lang="fr" current="about" altLinks={{ en: `${SITE_URL}/about/`, es: `${SITE_URL}/es/about/` }}>
+  <AboutContent lang="fr" />
+</PageLayout>

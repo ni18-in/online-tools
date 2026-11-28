@@ -1,15 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import AboutContent from '../../../components/AboutContent.astro';
 import type { Props as SeoProps } from '../../../components/Seo.astro';
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, AUTHOR_PERSON_SCHEMA, AUTHOR_URL } from '../../../data/site';
-import body from '../../../components/legacy/es/about/body.html?raw';
-import css from '../../../components/legacy/es/about/styles.css?raw';
-import '../../../styles/tw-preflight-scoped.css';
 
 const seo: SeoProps = {
   title: 'Acerca de Nosotros – NI18 Herramientas Online',
-  description: 'Conoce la misión de NI18 Herramientas Online: proporcionar utilidades web gratuitas, simples y útiles directamente en tu navegador.',
-  keywords: 'acerca de, herramientas online, utilidades web gratis, misión, Nitin Kanade, ni18',
+  description: 'Conoce la misión de NI18 Herramientas Online: utilidades web gratuitas, privadas y sin subidas directamente en tu navegador.',
+  keywords: 'acerca de, herramientas online, utilidades web gratis, privacidad, misión, Nitin Kanade, ni18',
   canonical: `${SITE_URL}/es/about/`,
   hreflang: [
     { hreflang: 'en', href: `${SITE_URL}/about/` },
@@ -30,11 +28,17 @@ const seo: SeoProps = {
       mainEntity: AUTHOR_PERSON_SCHEMA,
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, founder: AUTHOR_PERSON_SCHEMA, sameAs: [AUTHOR_URL] },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/es/` },
+        { '@type': 'ListItem', position: 2, name: 'Acerca de' },
+      ],
+    },
   ],
 };
 ---
-<BaseLayout seo={seo} lang="es" current="about" altLinks={{ en: `${SITE_URL}/about/`, fr: `${SITE_URL}/fr/about/` }}>
-  <div class="page-island legacy-tw" set:html={body} />
-</BaseLayout>
-<style is:global set:html={css}></style>
-<style>:global(.page-island.legacy-tw){background:#f8fafc;color:#0f172a;}</style>
+<PageLayout seo={seo} lang="es" current="about" altLinks={{ en: `${SITE_URL}/about/`, fr: `${SITE_URL}/fr/about/` }}>
+  <AboutContent lang="es" />
+</PageLayout>

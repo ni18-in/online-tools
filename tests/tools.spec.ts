@@ -203,6 +203,46 @@ test('blog posts render responsively on mobile without stray markup or collapsed
   expect(errors).toEqual([]);
 });
 
+test('about pages render cleanly in EN/ES/FR across viewports and dark mode', async ({ page }) => {
+  const errors = trackErrors(page);
+
+  for (const url of ['/about/', '/es/about/', '/fr/about/']) {
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(url);
+      await expect(page.locator('#main-content')).toHaveCount(1);
+      await expect(page.locator('main')).toHaveCount(1);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('i.fas')).toHaveCount(0);
+      expect(await page.locator('main').innerText()).not.toContain('**');
+
+      const overflow = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        for (const el of document.querySelectorAll('body *')) {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          if (r.right > vw + 2 || r.left < -2) {
+            return `${el.tagName}.${el.className}: [${Math.round(r.left)}, ${Math.round(r.right)}] > ${vw}`;
+          }
+        }
+        return null;
+      });
+      expect(overflow, `overflow at ${width}px on ${url}`).toBeNull();
+    }
+  }
+
+  // Verify dark mode updates surface card background instead of staying hardcoded light
+  await page.goto('/about/');
+  const lightBg = await page.locator('.surface-card').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  await page.click('#theme-toggle');
+  const darkBg = await page.locator('.surface-card').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(darkBg).not.toBe(lightBg);
+
+  expect(errors).toEqual([]);
+});
+
 test('hash-calculator computes hashes, HMAC, and validates checksum match', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/tools/hash-calculator/');
