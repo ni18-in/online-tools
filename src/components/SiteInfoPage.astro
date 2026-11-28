@@ -1,0 +1,393 @@
+---
+/**
+ * SiteInfoPage.astro — Shared MD3 layout for Privacy Policy, Terms of Service, and Contact pages (EN/ES/FR).
+ */
+import { type Locale, LOCALE_BASE } from '../data/i18n';
+import type { InfoPageCopy } from '../data/siteInfo';
+
+export interface Props {
+  copy: InfoPageCopy;
+  lang?: Locale;
+}
+
+const { copy, lang = 'en' } = Astro.props;
+const base = LOCALE_BASE[lang];
+---
+
+<article class="info-shell">
+  <nav class="info-crumb" aria-label="Breadcrumb">
+    <a href={base}>{copy.breadcrumbHome}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{copy.breadcrumbCurrent}</span>
+  </nav>
+
+  <header class="info-hero">
+    <div class="info-eyebrow">{copy.eyebrow}</div>
+    <h1>{copy.h1}</h1>
+    <p class="info-lead">{copy.lead}</p>
+    <p class="info-meta">
+      <span>{copy.updatedLabel}:</span> <strong>{copy.updatedDate}</strong>
+    </p>
+    <div class="info-actions">
+      {
+        copy.actions.map((action) => (
+          <a
+            href={action.href}
+            class={action.variant === 'primary' ? 'info-btn info-btn-primary' : 'info-btn info-btn-tonal'}
+          >
+            {action.label}
+          </a>
+        ))
+      }
+    </div>
+  </header>
+
+  <section class="info-highlights" aria-label={copy.eyebrow}>
+    {
+      copy.highlights.map((item) => (
+        <div class="highlight-card">
+          <div class="highlight-value">{item.value}</div>
+          <div class="highlight-label">{item.label}</div>
+        </div>
+      ))
+    }
+  </section>
+
+  {
+    copy.channels && copy.channels.length > 0 && (
+      <section class="info-channels" aria-label={copy.h1}>
+        {copy.channels.map((ch) => (
+          <div class="channel-card">
+            <h2>{ch.title}</h2>
+            <p>{ch.description}</p>
+            <a
+              href={ch.href}
+              class="channel-link"
+              target={ch.external ? '_blank' : undefined}
+              rel={ch.external ? 'noopener noreferrer' : undefined}
+            >
+              {ch.actionLabel}
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        ))}
+      </section>
+    )
+  }
+
+  <div class="info-sections">
+    {
+      copy.sections.map((section) => (
+        <section class="info-card" aria-labelledby={section.id}>
+          <h2 id={section.id}>{section.heading}</h2>
+          {section.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {section.bullets && section.bullets.length > 0 && (
+            <ul class="info-list">
+              {section.bullets.map((b) => (
+                <li>
+                  {b.label && <strong>{b.label} </strong>}
+                  <span>{b.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </div>
+
+  <nav class="info-related" aria-label={copy.relatedHeading}>
+    <span class="related-heading">{copy.relatedHeading}:</span>
+    <div class="related-links">
+      {
+        copy.relatedLinks.map((link) => (
+          <a href={`${base}${link.slug}/`} class="related-pill">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</article>
+
+<style>
+  .info-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .info-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .info-crumb a {
+    color: var(--md-sys-color-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .info-crumb a:hover {
+    text-decoration: underline;
+  }
+
+  .info-hero {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 24px;
+    padding: clamp(20px, 4vw, 36px);
+  }
+
+  .info-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    margin-bottom: 14px;
+  }
+
+  .info-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .info-lead {
+    margin: 0 0 12px;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .info-meta {
+    margin: 0 0 20px;
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .info-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .info-btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .info-btn-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .info-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .highlight-card {
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .highlight-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .highlight-label {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .info-channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+  }
+
+  .channel-card h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .channel-card p {
+    margin: 0;
+    flex: 1;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .channel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--md-sys-color-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .channel-link:hover {
+    text-decoration: underline;
+  }
+
+  .info-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .info-card {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 28px);
+    min-width: 0;
+  }
+
+  .info-card h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .info-card p {
+    margin: 0 0 12px;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .info-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .info-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .info-list strong {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .info-related {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+  }
+
+  .related-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .related-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .related-pill:hover {
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
+  }
+
+  @media (max-width: 480px) {
+    .info-actions,
+    .info-btn {
+      width: 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .info-hero,
+    .highlight-card,
+    .channel-card,
+    .info-card,
+    .related-pill,
+    .info-btn {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

@@ -215,3 +215,36 @@
             white-space: nowrap;
             border-width: 0;
         }
+
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor {
+            --md-primary-color: var(--md-sys-color-primary);
+            --md-primary-dark-color: var(--md-sys-color-primary-container);
+            --md-background-color: var(--md-sys-color-surface-container-high);
+            --md-surface-color: var(--md-sys-color-surface-container-low);
+            --md-text-primary-color: var(--md-sys-color-on-surface);
+            --md-text-secondary-color: var(--md-sys-color-on-surface-variant);
+            --md-border-color: var(--md-sys-color-outline-variant);
+            --md-focus-ring-color: rgba(192, 193, 255, 0.25);
+        }
+
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor input[type="number"],
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor select {
+            color: var(--md-text-primary-color);
+            background-color: var(--md-sys-color-surface-container-lowest);
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor select option {
+            background-color: var(--md-surface-color);
+            color: var(--md-text-primary-color);
+        }
+
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor .convert-button {
+            color: var(--md-sys-color-on-primary);
+        }
+
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor td,
+        [data-theme="dark"] #tool-tool-px-a-rem-convertidor th {
+            color: var(--md-text-primary-color);
+        }

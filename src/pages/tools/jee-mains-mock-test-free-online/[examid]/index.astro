@@ -140,9 +140,9 @@ const letters = ['A', 'B', 'C', 'D'];
   lang="en"
   current="tools"
   headRaw={`
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+    <script defer src="/vendor/katex/katex.min.js"></script>
+    <script defer src="/vendor/katex/auto-render.min.js"></script>
   `}
 >
   <main id="main-content" class="jee-sol-page">
@@ -389,11 +389,13 @@ const letters = ['A', 'B', 'C', 'D'];
     --jee-primary: var(--md-sys-color-primary, #1e40af);
     --jee-primary-container: var(--md-sys-color-primary-container, #dbeafe);
     --jee-on-primary: var(--md-sys-color-on-primary, #ffffff);
+    --jee-on-primary-container: #1e40af;
     --jee-surface: #ffffff;
     --jee-on-surface: #1e293b;
     --jee-surface-variant: #f8fafc;
     --jee-outline: #cbd5e1;
     --jee-green: #16a34a;
+    --jee-on-green: #ffffff;
     --jee-green-bg: #dcfce7;
     --jee-red: #dc2626;
     --jee-red-bg: #fee2e2;
@@ -408,13 +410,15 @@ const letters = ['A', 'B', 'C', 'D'];
   :global(html[data-theme='dark']),
   :global(.dark) {
     --jee-primary: #60a5fa;
-    --jee-primary-container: rgba(37, 99, 235, 0.28);
-    --jee-on-primary: #ffffff;
+    --jee-primary-container: #1e3a8a;
+    --jee-on-primary: #0b1120;
+    --jee-on-primary-container: #dbeafe;
     --jee-surface: #1e293b;
     --jee-on-surface: #f1f5f9;
     --jee-surface-variant: #0f172a;
     --jee-outline: #334155;
     --jee-green: #4ade80;
+    --jee-on-green: #052e16;
     --jee-green-bg: rgba(34, 197, 94, 0.2);
     --jee-red: #f87171;
     --jee-red-bg: rgba(239, 68, 68, 0.2);
@@ -480,7 +484,7 @@ const letters = ['A', 'B', 'C', 'D'];
   }
 
   .crumb-sep {
-    color: var(--jee-outline);
+    color: var(--jee-gray);
   }
 
   .crumb-current {
@@ -520,7 +524,7 @@ const letters = ['A', 'B', 'C', 'D'];
 
   .jee-badge--primary {
     background: var(--jee-primary-container);
-    color: var(--jee-primary);
+    color: var(--jee-on-primary-container);
     border-color: transparent;
   }
 
@@ -621,12 +625,12 @@ const letters = ['A', 'B', 'C', 'D'];
 
   .jee-btn--primary {
     background: var(--jee-primary);
-    color: #ffffff;
+    color: var(--jee-on-primary);
   }
 
   .jee-btn--primary:hover {
     filter: brightness(1.1);
-    color: #ffffff;
+    color: var(--jee-on-primary);
     transform: translateY(-1px);
   }
 
@@ -692,7 +696,7 @@ const letters = ['A', 'B', 'C', 'D'];
 
   .jee-filter-tab.active {
     background: var(--jee-primary);
-    color: #ffffff;
+    color: var(--jee-on-primary);
     border-color: var(--jee-primary);
   }
 
@@ -971,7 +975,7 @@ const letters = ['A', 'B', 'C', 'D'];
 
   .jee-sol-opt-letter.is-correct {
     background: var(--jee-green);
-    color: #ffffff;
+    color: var(--jee-on-green);
     border-color: var(--jee-green);
   }
 
@@ -998,6 +1002,22 @@ const letters = ['A', 'B', 'C', 'D'];
     overflow-x: auto;
     overflow-y: hidden;
     vertical-align: middle;
+  }
+
+  :global(.katex-mathml) {
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    max-width: 1px;
+    max-height: 1px;
+    overflow: hidden;
+  }
+
+  :global(.katex-mathml math) {
+    display: block;
+    max-width: 1px;
+    overflow: hidden;
   }
 
   .jee-correct-badge {

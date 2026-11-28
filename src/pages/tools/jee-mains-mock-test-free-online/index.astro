@@ -130,9 +130,9 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
   seo={seo}
   lang="en"
   headRaw={`
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+    <script defer src="/vendor/katex/katex.min.js"></script>
+    <script defer src="/vendor/katex/auto-render.min.js"></script>
   `}
 >
   <div class="tool-island" id="tool-jee-mains-mock-test-free-online">
@@ -643,6 +643,7 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
     --jee-primary: var(--md-sys-color-primary, #1e40af);
     --jee-primary-container: var(--md-sys-color-primary-container, #dbeafe);
     --jee-on-primary: var(--md-sys-color-on-primary, #ffffff);
+    --jee-on-primary-container: #1e40af;
     --jee-surface: var(--md-sys-color-surface, #ffffff);
     --jee-on-surface: var(--md-sys-color-on-surface, #1e293b);
     --jee-surface-variant: var(--md-sys-color-surface-variant, #f8fafc);
@@ -664,7 +665,9 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
   :global(html[data-theme='dark']),
   :global(.dark) {
     --jee-primary: #60a5fa;
-    --jee-primary-container: rgba(37, 99, 235, 0.25);
+    --jee-on-primary: #0b1120;
+    --jee-primary-container: #1e3a8a;
+    --jee-on-primary-container: #dbeafe;
     --jee-surface: #1e293b;
     --jee-on-surface: #f1f5f9;
     --jee-surface-variant: #0f172a;
@@ -694,6 +697,22 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
     overflow-x: auto;
     overflow-y: hidden;
     vertical-align: middle;
+  }
+
+  :global(.katex-mathml) {
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    max-width: 1px;
+    max-height: 1px;
+    overflow: hidden;
+  }
+
+  :global(.katex-mathml math) {
+    display: block;
+    max-width: 1px;
+    overflow: hidden;
   }
 
   #tool-jee-mains-mock-test-free-online {
@@ -827,7 +846,7 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
     padding: 0.2rem 0.5rem;
     border-radius: 6px;
     background: var(--jee-primary-container);
-    color: var(--jee-primary);
+    color: var(--jee-on-primary-container);
   }
 
   .jee-tag--success {
@@ -950,7 +969,7 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
 
   .jee-tab.active {
     background: var(--jee-primary);
-    color: #ffffff;
+    color: var(--jee-on-primary);
     border-color: var(--jee-primary);
   }
 
@@ -1227,7 +1246,7 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
 
   .jee-option-row.selected .jee-option-letter {
     background: var(--jee-primary);
-    color: #ffffff;
+    color: var(--jee-on-primary);
     border-color: var(--jee-primary);
   }
 
@@ -1510,7 +1529,7 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
 
   .jee-btn--primary {
     background: var(--jee-primary);
-    color: #ffffff;
+    color: var(--jee-on-primary);
   }
 
   .jee-btn--primary:hover {

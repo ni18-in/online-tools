@@ -17,3 +17,12 @@
             -webkit-appearance: none;
             margin: 0;
         }
+        [data-theme="dark"] #tool-grade-calculator .text-indigo-600 {
+            color: #a5b4fc !important;
+        }
+        [data-theme="dark"] #tool-grade-calculator .text-green-600 {
+            color: #4ade80 !important;
+        }
+        [data-theme="dark"] #tool-grade-calculator .text-gray-500 {
+            color: #9ca3af !important;
+        }

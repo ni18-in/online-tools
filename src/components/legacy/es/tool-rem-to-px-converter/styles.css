@@ -3,3 +3,51 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter {
+            background-color: var(--md-sys-color-surface-container-low) !important;
+            color: var(--md-sys-color-on-surface) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .bg-white {
+            background-color: var(--md-sys-color-surface-container) !important;
+            color: var(--md-sys-color-on-surface) !important;
+            border: 1px solid var(--md-sys-color-outline-variant) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .bg-slate-50 {
+            background-color: var(--md-sys-color-surface-container-high) !important;
+            color: var(--md-sys-color-on-surface-variant) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .bg-indigo-50 {
+            background-color: var(--md-sys-color-surface-container-high) !important;
+            border-color: var(--md-sys-color-outline-variant) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .text-slate-800,
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .text-slate-700,
+        [data-theme="dark"] #tool-tool-rem-to-px-converter td {
+            color: var(--md-sys-color-on-surface) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .text-slate-500,
+        [data-theme="dark"] #tool-tool-rem-to-px-converter th {
+            color: var(--md-sys-color-on-surface-variant) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .text-indigo-800,
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .text-indigo-600 {
+            color: var(--md-sys-color-primary) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter input,
+        [data-theme="dark"] #tool-tool-rem-to-px-converter select {
+            background-color: var(--md-sys-color-surface-container-lowest) !important;
+            color: var(--md-sys-color-on-surface) !important;
+            border-color: var(--md-sys-color-outline-variant) !important;
+        }
+
+        [data-theme="dark"] #tool-tool-rem-to-px-converter .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: var(--md-sys-color-outline-variant) !important;
+        }

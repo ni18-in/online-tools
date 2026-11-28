@@ -96,6 +96,8 @@
   --md-sys-color-outline-variant: #46464f;
   --md-sys-color-background: #131318;
   --md-sys-color-on-background: #e5e1e9;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
   --md-sys-color-inverse-surface: #e5e1e9;
   --md-sys-color-inverse-on-surface: #303036;
 
@@ -126,6 +128,8 @@
     --md-sys-color-outline-variant: #46464f;
     --md-sys-color-background: #131318;
     --md-sys-color-on-background: #e5e1e9;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
     --md-sys-color-inverse-surface: #e5e1e9;
     --md-sys-color-inverse-on-surface: #303036;
   }

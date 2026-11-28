@@ -343,6 +343,9 @@
             height: auto !important;
             transition: background-color 0.2s ease !important;
         }
+        #tool-json-comparison-tool #compare-button span {
+            color: inherit !important;
+        }
         #tool-json-comparison-tool #compare-button:hover {
             background-color: color-mix(in srgb, var(--md-sys-color-primary) 90%, black) !important;
         }

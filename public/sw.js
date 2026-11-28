@@ -1,11 +1,17 @@
-const CACHE_NAME = 'online-tools-v3';
-const MAX_CACHE_ENTRIES = 80;
+const CACHE_NAME = 'online-tools-v4';
+const MAX_CACHE_ENTRIES = 120;
 
 const PRECACHE_URLS = [
   '/',
   '/tools/',
   '/blogs/',
   '/about/',
+  '/privacy/',
+  '/terms/',
+  '/contact/',
+  '/vendor/katex/katex.min.css',
+  '/vendor/katex/katex.min.js',
+  '/vendor/katex/auto-render.min.js',
   '/assets/icons/favicon-32x32.png',
   '/assets/icons/favicon-16x16.png',
   '/assets/icons/apple-touch-icon.png',

@@ -259,7 +259,7 @@
             border-radius: 50px;
             /* Pill shape */
             background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
-            color: white;
+            color: var(--md-sys-color-on-primary, #ffffff);
             box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
         }
 
@@ -726,7 +726,7 @@
         /* Buttons */
         #tool-guess-the-logo .btn-primary {
             background: var(--brand-primary, #4f46e5) !important;
-            color: #ffffff !important;
+            color: var(--md-sys-color-on-primary, #ffffff) !important;
             border-radius: 999px !important;
             font-weight: 700 !important;
             box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;

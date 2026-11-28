@@ -714,6 +714,46 @@ test('jee-mains-solutions page loads all 90 questions with KaTeX, filters, and C
   const playStoreLink = page.locator('a[href="https://play.google.com/store/apps/details?id=in.ni18.jeemocktest"]');
   expect(await playStoreLink.count()).toBeGreaterThanOrEqual(2);
 
+  // Ensure vendored KaTeX assets are used (no CDN dependency)
+  const cdnKatexLinks = await page.locator('link[href*="cdn.jsdelivr.net"], script[src*="cdn.jsdelivr.net"]').count();
+  expect(cdnKatexLinks).toBe(0);
+
   expect(errors).toEqual([]);
+});
+
+const INFO_ROUTES = [
+  '/privacy/',
+  '/terms/',
+  '/contact/',
+  '/es/privacy/',
+  '/es/terms/',
+  '/es/contact/',
+  '/fr/privacy/',
+  '/fr/terms/',
+  '/fr/contact/',
+];
+
+for (const route of INFO_ROUTES) {
+  test(`info page loads cleanly and fits mobile: ${route}`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 640 });
+    const res = await page.goto(route);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('.site-footer a[href$="privacy/"]')).toBeVisible();
+    await expect(page.locator('.site-footer a[href$="terms/"]')).toBeVisible();
+    await expect(page.locator('.site-footer a[href$="contact/"]')).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `horizontal overflow on ${route} at 320px`).toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('footer legal & support links are present on homepage', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-footer a[href="/privacy/"]')).toBeVisible();
+  await expect(page.locator('.site-footer a[href="/terms/"]')).toBeVisible();
+  await expect(page.locator('.site-footer a[href="/contact/"]')).toBeVisible();
 });
 

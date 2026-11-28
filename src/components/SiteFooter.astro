@@ -24,6 +24,16 @@ const footerAria: Record<Locale, string> = {
   es: 'Pie de página',
   fr: 'Pied de page',
 };
+const legalAria: Record<Locale, string> = {
+  en: 'Legal and Support',
+  es: 'Legal y Soporte',
+  fr: 'Mentions légales et Contact',
+};
+const legalLabels: Record<Locale, { privacy: string; terms: string; contact: string }> = {
+  en: { privacy: 'Privacy Policy', terms: 'Terms of Service', contact: 'Contact' },
+  es: { privacy: 'Política de Privacidad', terms: 'Términos de Servicio', contact: 'Contacto' },
+  fr: { privacy: 'Confidentialité', terms: 'Conditions d’Utilisation', contact: 'Contact' },
+};
 ---
 <footer class="site-footer" role="contentinfo">
   <div class="inner">
@@ -31,11 +41,18 @@ const footerAria: Record<Locale, string> = {
       <a class="brand" href={base}>Online Tools</a>
       <p class="tagline">{tagline[lang]}</p>
     </div>
-    <nav class="col" aria-label={footerAria[lang]}>
-      <a href={`${base}tools/`}>{labels.tools}</a>
-      <a href={`${base}blogs/`}>{labels.blogs}</a>
-      <a href={`${base}about/`}>{labels.about}</a>
-    </nav>
+    <div class="footer-navs">
+      <nav class="col" aria-label={footerAria[lang]}>
+        <a href={`${base}tools/`}>{labels.tools}</a>
+        <a href={`${base}blogs/`}>{labels.blogs}</a>
+        <a href={`${base}about/`}>{labels.about}</a>
+      </nav>
+      <nav class="col" aria-label={legalAria[lang]}>
+        <a href={`${base}privacy/`}>{legalLabels[lang].privacy}</a>
+        <a href={`${base}terms/`}>{legalLabels[lang].terms}</a>
+        <a href={`${base}contact/`}>{legalLabels[lang].contact}</a>
+      </nav>
+    </div>
   </div>
   <div class="copyright">
     <p>&copy; {new Date().getFullYear()} Online Tools · Created by <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer">{AUTHOR_NAME}</a>. {rights[lang]}</p>
@@ -66,6 +83,7 @@ const footerAria: Record<Locale, string> = {
     justify-content: space-between;
   }
   .col { display: flex; flex-direction: column; gap: 8px; }
+  .footer-navs { display: flex; flex-wrap: wrap; gap: 24px 48px; }
   .brand-col { max-width: 28rem; }
   .brand { font-weight: 700; font-size: 1.25rem; color: inherit; text-decoration: none; }
   .tagline { margin: 0; opacity: 0.8; font-size: 0.9375rem; line-height: 1.5; }

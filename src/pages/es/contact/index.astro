@@ -1,0 +1,10 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import SiteInfoPage from '../../../components/SiteInfoPage.astro';
+import { getInfoPageData } from '../../../data/siteInfo';
+
+const { copy, altLinks, seo } = getInfoPageData('contact', 'es');
+---
+<PageLayout seo={seo} lang="es" altLinks={altLinks} adsEnabled={true}>
+  <SiteInfoPage copy={copy} lang="es" />
+</PageLayout>

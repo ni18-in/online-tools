@@ -94,7 +94,7 @@
         }
 
         #tool-ai-love-calculator #calculate-btn {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary)) !important;
+            background: var(--md-sys-color-primary) !important;
             color: var(--md-sys-color-on-primary) !important;
             border-radius: 999px !important;
             box-shadow: none !important;
@@ -149,5 +149,17 @@
         #tool-ai-love-calculator code {
             background-color: var(--md-sys-color-surface-container-high) !important;
             color: var(--md-sys-color-on-surface) !important;
+        }
+        #tool-ai-love-calculator > .bg-white\/80,
+        #tool-ai-love-calculator .bg-gray-100 {
+            background-color: var(--md-sys-color-surface-container-low) !important;
+            color: var(--md-sys-color-on-surface) !important;
+            border: 1px solid var(--md-sys-color-outline-variant) !important;
+            box-shadow: none !important;
+        }
+        #tool-ai-love-calculator .text-gray-500,
+        #tool-ai-love-calculator .text-gray-600,
+        #tool-ai-love-calculator .text-gray-700 {
+            color: var(--md-sys-color-on-surface-variant) !important;
         }
 

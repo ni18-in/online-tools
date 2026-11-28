@@ -250,3 +250,32 @@
 #tool-all-in-one-text-analyzer #howToUseList li svg {
     color: var(--md-sys-color-primary) !important;
 }
+
+#tool-all-in-one-text-analyzer .bg-white {
+    background-color: var(--md-sys-color-surface-container) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    border: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+#tool-all-in-one-text-analyzer h2,
+#tool-all-in-one-text-analyzer h3,
+#tool-all-in-one-text-analyzer label,
+#tool-all-in-one-text-analyzer .text-gray-700,
+#tool-all-in-one-text-analyzer .text-gray-800 {
+    color: var(--md-sys-color-on-surface) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+}
+#tool-all-in-one-text-analyzer .text-gray-500,
+#tool-all-in-one-text-analyzer .text-gray-600 {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+#tool-all-in-one-text-analyzer .result-card h3 {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+#tool-all-in-one-text-analyzer .result-card p {
+    color: var(--md-sys-color-primary) !important;
+}
+#tool-all-in-one-text-analyzer .result-card p.text-xs {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+    color: var(--md-sys-color-primary) !important;
+}

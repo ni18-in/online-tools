@@ -32,6 +32,15 @@ const landing: Entry[] = [
   { loc: U('/blogs/'), alts: cluster({ en: '/blogs/', es: '/es/blogs/', fr: '/fr/blogs/' }, '/blogs/') },
   { loc: U('/es/blogs/'), alts: cluster({ en: '/blogs/', es: '/es/blogs/', fr: '/fr/blogs/' }, '/blogs/') },
   { loc: U('/fr/blogs/'), alts: cluster({ en: '/blogs/', es: '/es/blogs/', fr: '/fr/blogs/' }, '/blogs/') },
+  { loc: U('/privacy/'), alts: cluster({ en: '/privacy/', es: '/es/privacy/', fr: '/fr/privacy/' }, '/privacy/') },
+  { loc: U('/es/privacy/'), alts: cluster({ en: '/privacy/', es: '/es/privacy/', fr: '/fr/privacy/' }, '/privacy/') },
+  { loc: U('/fr/privacy/'), alts: cluster({ en: '/privacy/', es: '/es/privacy/', fr: '/fr/privacy/' }, '/privacy/') },
+  { loc: U('/terms/'), alts: cluster({ en: '/terms/', es: '/es/terms/', fr: '/fr/terms/' }, '/terms/') },
+  { loc: U('/es/terms/'), alts: cluster({ en: '/terms/', es: '/es/terms/', fr: '/fr/terms/' }, '/terms/') },
+  { loc: U('/fr/terms/'), alts: cluster({ en: '/terms/', es: '/es/terms/', fr: '/fr/terms/' }, '/terms/') },
+  { loc: U('/contact/'), alts: cluster({ en: '/contact/', es: '/es/contact/', fr: '/fr/contact/' }, '/contact/') },
+  { loc: U('/es/contact/'), alts: cluster({ en: '/contact/', es: '/es/contact/', fr: '/fr/contact/' }, '/contact/') },
+  { loc: U('/fr/contact/'), alts: cluster({ en: '/contact/', es: '/es/contact/', fr: '/fr/contact/' }, '/contact/') },
 ];
 
 const toolEntries: Entry[] = [];
