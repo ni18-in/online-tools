@@ -682,6 +682,20 @@ const APP_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.ni1
     color: inherit;
   }
 
+  :global(.katex-display) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  :global(.katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+
   #tool-jee-mains-mock-test-free-online {
     display: flex;
     flex-direction: column;

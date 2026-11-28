@@ -243,6 +243,29 @@ test('about pages render cleanly in EN/ES/FR across viewports and dark mode', as
   expect(errors).toEqual([]);
 });
 
+test('404 page renders search, popular links, and fits 320px mobile without overflow', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/404.html');
+  await expect(page.locator('#main-content')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Page not found');
+  await expect(page.locator('#nf-search-input')).toBeVisible();
+  expect(await page.locator('.nf-card').count()).toBeGreaterThanOrEqual(4);
+  const overflow = await page.evaluate(() => {
+    const vw = window.innerWidth;
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (r.right > vw + 2 || r.left < -2) return `${el.tagName}.${el.className}: ${r.right}`;
+    }
+    return null;
+  });
+  expect(overflow).toBeNull();
+  expect(errors).toEqual([]);
+});
+
 test('hash-calculator computes hashes, HMAC, and validates checksum match', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/tools/hash-calculator/');

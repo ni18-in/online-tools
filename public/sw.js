@@ -1,9 +1,10 @@
-const CACHE_NAME = 'online-tools-v2';
+const CACHE_NAME = 'online-tools-v3';
 const MAX_CACHE_ENTRIES = 80;
 
 const PRECACHE_URLS = [
   '/',
   '/tools/',
+  '/blogs/',
   '/about/',
   '/assets/icons/favicon-32x32.png',
   '/assets/icons/favicon-16x16.png',

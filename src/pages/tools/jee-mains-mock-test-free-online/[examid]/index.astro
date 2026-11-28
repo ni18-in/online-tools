@@ -977,11 +977,27 @@ const letters = ['A', 'B', 'C', 'D'];
 
   .jee-sol-opt-text {
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
     font-size: 1rem;
     line-height: 1.5;
     color: var(--jee-on-surface);
     word-break: break-word;
     overflow-wrap: break-word;
+  }
+
+  :global(.katex-display) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  :global(.katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
   }
 
   .jee-correct-badge {
@@ -1175,20 +1191,14 @@ const letters = ['A', 'B', 'C', 'D'];
     }
 
     .jee-filter-tabs {
-      overflow-x: auto;
-      white-space: nowrap;
-      flex-wrap: nowrap;
-      padding-bottom: 0.4rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .jee-filter-tabs::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      white-space: normal;
+      max-width: 100%;
+      padding-bottom: 0.25rem;
     }
 
     .jee-filter-tab {
-      flex-shrink: 0;
+      flex-shrink: 1;
       padding: 0.5rem 0.85rem;
       font-size: 0.85rem;
     }

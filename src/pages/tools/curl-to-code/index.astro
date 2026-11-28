@@ -276,6 +276,8 @@ const altLinks = {
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
@@ -287,6 +289,7 @@ const altLinks = {
     gap: 8px;
     margin-bottom: 0.85rem;
     min-height: 38px;
+    min-width: 0;
   }
   .pane-header h2 {
     font-size: 1.1rem;
@@ -297,9 +300,12 @@ const altLinks = {
 
   .request-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-size: 0.8rem;
+    min-width: 0;
+    max-width: 100%;
   }
   .method-tag {
     padding: 2px 8px;
@@ -318,7 +324,8 @@ const altLinks = {
 
   .url-preview {
     color: var(--md-sys-color-on-surface-variant, #49454f);
-    max-width: 200px;
+    max-width: min(200px, 100%);
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -328,6 +335,8 @@ const altLinks = {
   .input-wrap, .output-wrap {
     flex: 1;
     display: flex;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .code-textarea {
