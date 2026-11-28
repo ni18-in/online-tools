@@ -152,6 +152,57 @@ test('blog lists load and alternates redirect correctly', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('blog posts render responsively on mobile without stray markup or collapsed typography', async ({ page }) => {
+  const errors = trackErrors(page);
+
+  for (const width of [320, 375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+
+    for (const url of [
+      '/blogs/',
+      '/blogs/commonmark-spec-2026-markdown-to-word.html',
+      '/blogs/vtf-converter-guide.html',
+      '/blogs/edit-images-like-pro-free-online-tool.html',
+    ]) {
+      await page.goto(url);
+      await expect(page.locator('#main-content')).toHaveCount(1);
+      await expect(page.locator('main, [role="main"]')).toHaveCount(1);
+      const overflow = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        for (const el of document.querySelectorAll('body *')) {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('pre')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          if (r.right > vw + 2 || r.left < -2) {
+            return `${el.tagName}.${el.className}: [${Math.round(r.left)}, ${Math.round(r.right)}] > ${vw}`;
+          }
+        }
+        return null;
+      });
+      expect(overflow, `overflow at ${width}px on ${url}`).toBeNull();
+    }
+  }
+
+  await page.goto('/blogs/commonmark-spec-2026-markdown-to-word.html');
+  expect(await page.locator('body').innerText()).not.toContain('loading="eager"');
+  await expect(page.locator('.post-meta')).toContainText('Nitin Kanade');
+  const typo = await page.evaluate(() => {
+    const p = document.querySelector('.post-full-content p');
+    const ul = document.querySelector('.post-full-content ul');
+    return {
+      pMarginBottom: p ? parseFloat(getComputedStyle(p).marginBottom) : 0,
+      ulStyle: ul ? getComputedStyle(ul).listStyleType : '',
+      ulPadLeft: ul ? parseFloat(getComputedStyle(ul).paddingLeft) : 0,
+    };
+  });
+  expect(typo.pMarginBottom).toBeGreaterThan(0);
+  expect(typo.ulStyle).toBe('disc');
+  expect(typo.ulPadLeft).toBeGreaterThan(0);
+
+  expect(errors).toEqual([]);
+});
+
 test('hash-calculator computes hashes, HMAC, and validates checksum match', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/tools/hash-calculator/');
