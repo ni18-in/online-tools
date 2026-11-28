@@ -755,5 +755,75 @@ test('footer legal & support links are present on homepage', async ({ page }) =>
   await expect(page.locator('.site-footer a[href="/privacy/"]')).toBeVisible();
   await expect(page.locator('.site-footer a[href="/terms/"]')).toBeVisible();
   await expect(page.locator('.site-footer a[href="/contact/"]')).toBeVisible();
+  await expect(page.locator('a[href="/tools/exam-photo-signature-maker/"]')).toBeVisible();
+  await expect(page.locator('a[href="/tools/har-viewer-sanitizer/"]')).toBeVisible();
 });
+
+for (const route of [
+  '/tools/exam-photo-signature-maker/',
+  '/es/tools/redimensionador-foto-firma-examen/',
+  '/fr/tools/redimensionneur-photo-signature-examen/',
+]) {
+  test(`exam-photo-signature-maker resizes sample photo & signature cleanly on 320px: ${route}`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveCount(1);
+
+    await page.click('#ep-sample-photo');
+    await expect(page.locator('#ep-out-meta')).toContainText('200×230 px');
+    await expect(page.locator('#ep-download-link')).toHaveAttribute('aria-disabled', 'false');
+
+    await page.selectOption('#ep-preset', 'jee-neet-photo');
+    await page.check('#ep-strip-enable');
+    await page.fill('#ep-cand-name', 'TEST USER');
+    await page.fill('#ep-cand-date', '29-11-2026');
+    await expect(page.locator('#ep-out-meta')).toContainText('276×354 px');
+
+    await page.click('#ep-sample-sign');
+    await expect(page.locator('#ep-out-meta')).toContainText('140×60 px');
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `horizontal overflow on ${route}`).toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const route of [
+  '/tools/har-viewer-sanitizer/',
+  '/es/tools/visor-sanitizador-har/',
+  '/fr/tools/visionneuse-assainisseur-har/',
+]) {
+  test(`har-viewer-sanitizer inspects, filters, and redacts secrets cleanly on 320px: ${route}`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveCount(1);
+
+    await page.click('#har-load-sample');
+    await expect(page.locator('#har-kpi-req')).toHaveText('4');
+    const secCount = Number(await page.locator('#har-kpi-sec').textContent());
+    expect(secCount).toBeGreaterThanOrEqual(4);
+    await expect(page.locator('#har-tbody tr')).toHaveCount(4);
+
+    // Filter to error responses (401)
+    await page.selectOption('#har-status-filter', 'err');
+    await expect(page.locator('#har-tbody tr')).toHaveCount(1);
+    await expect(page.locator('#har-tbody')).toContainText('401');
+
+    // Reset filter and inspect entry #2 (index 1, Authorization Bearer JWT)
+    await page.selectOption('#har-status-filter', 'all');
+    await page.locator('#har-tbody tr').nth(1).locator('button').click();
+    await expect(page.locator('#har-inspector-body')).toContainText('[REDACTED]');
+
+    // Verify disabling sanitizer preview reveals raw token locally
+    await page.uncheck('#preview-sanitized');
+    await expect(page.locator('#har-inspector-body')).toContainText('eyJhbGci');
+    await page.check('#preview-sanitized');
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `horizontal overflow on ${route}`).toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+}
 

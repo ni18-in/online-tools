@@ -1,0 +1,1138 @@
+---
+import { type Locale } from '../../data/i18n';
+
+export interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    h1: 'Exam & Portal Photo + Signature Resizer',
+    subtitle: 'Resize photos and signatures to exact pixels and KB targets (SSC, UPSC, JEE, NEET, Passport) — 100% locally in your browser with zero uploads.',
+    privacyBadge: '100% Client-Side • Zero Uploads',
+    step1Heading: '1. Select Photo or Signature Image',
+    dropTitle: 'Click to choose an image or drag & drop here',
+    dropHint: 'Supports JPG, PNG, WebP, or paste from clipboard (Ctrl+V)',
+    samplePhotoBtn: 'Load Sample Photo',
+    sampleSignBtn: 'Load Sample Signature',
+    step2Heading: '2. Choose Exam / Portal Preset',
+    presetLabel: 'Official Size Preset',
+    presets: [
+      { id: 'ssc-photo', label: 'SSC / IBPS Photo (200×230 px · 20–50 KB)' },
+      { id: 'ssc-sign', label: 'SSC / IBPS Signature (140×60 px · 10–20 KB)' },
+      { id: 'upsc-photo', label: 'UPSC Photo (350×350 px · 20–300 KB)' },
+      { id: 'upsc-sign', label: 'UPSC Signature (350×350 px · 20–300 KB)' },
+      { id: 'jee-neet-photo', label: 'JEE / NEET Passport Photo (276×354 px · 10–200 KB)' },
+      { id: 'passport-2x2', label: 'Visa / Passport 2×2 in (600×600 px · 20–240 KB)' },
+      { id: 'custom', label: 'Custom Dimensions & KB Target' },
+    ],
+    widthLabel: 'Width (px)',
+    heightLabel: 'Height (px)',
+    minKbLabel: 'Min Size (KB)',
+    maxKbLabel: 'Max Size (KB)',
+    formatLabel: 'Output Format',
+    fitModeLegend: 'Framing & Aspect Fit',
+    fitCover: 'Fill & Crop (Exact Size)',
+    fitContain: 'Fit Whole Image (White Pad)',
+    zoomLabel: 'Zoom (%)',
+    panXLabel: 'Horizontal Shift (%)',
+    panYLabel: 'Vertical Shift (%)',
+    rotateLeft: 'Rotate −90°',
+    rotateRight: 'Rotate +90°',
+    flipH: 'Flip Horizontal',
+    signatureModeLabel: 'Clean Signature Ink (High-Contrast Black on White)',
+    nameDateToggle: 'Add Candidate Name & Date Strip at Bottom',
+    candidateNameLabel: 'Name on Photo',
+    candidateDateLabel: 'Photo Date (DOP)',
+    applyBtn: 'Optimize to Target KB',
+    previewHeading: '3. Live Output Preview & File Size Check',
+    noImageMsg: 'Upload an image or click "Load Sample Photo" to generate an exam-ready file.',
+    originalLabel: 'Original',
+    outputLabel: 'Optimized Output',
+    targetRangeLabel: 'Target KB',
+    statusIdle: 'Waiting for image',
+    downloadBtn: 'Download Exam-Ready File',
+    clientMessages: {
+      samplePhotoLoaded: 'Sample portrait loaded for SSC Photo preset.',
+      sampleSignLoaded: 'Sample signature loaded with ink cleanup enabled.',
+      loaded: 'Loaded image',
+      invalidFile: 'Please select a valid JPG, PNG, WebP, or GIF image.',
+      invalidDims: 'Width and height must be between 20 px and 3000 px.',
+      withinTarget: 'Matches target KB & pixel specs',
+      underMin: 'Under min KB at max quality (padded safely if JPG/WebP or increase dimensions)',
+      overMaxPng: 'PNG is lossless and above Max KB — switch Output Format to JPG to hit strict KB limits.',
+      overMaxJpg: 'Smallest achievable size is still slightly above Max KB; try smaller pixel dimensions.',
+      exportReady: 'Ready to download',
+    },
+  },
+  es: {
+    h1: 'Redimensionador de Foto y Firma para Exámenes',
+    subtitle: 'Ajusta fotos tipo pasaporte y firmas a píxeles y KB exactos (portales, oposiciones, becas) — 100 % local en tu navegador sin subir archivos.',
+    privacyBadge: '100 % Local • Sin Subidas al Servidor',
+    step1Heading: '1. Selecciona Imagen de Foto o Firma',
+    dropTitle: 'Haz clic para elegir una imagen o suéltala aquí',
+    dropHint: 'Admite JPG, PNG, WebP o pegar desde el portapapeles (Ctrl+V)',
+    samplePhotoBtn: 'Cargar Foto de Ejemplo',
+    sampleSignBtn: 'Cargar Firma de Ejemplo',
+    step2Heading: '2. Elige Preajuste de Portal / Examen',
+    presetLabel: 'Preajuste de Tamaño Oficial',
+    presets: [
+      { id: 'ssc-photo', label: 'Foto Portal / SSC (200×230 px · 20–50 KB)' },
+      { id: 'ssc-sign', label: 'Firma Compacta (140×60 px · 10–20 KB)' },
+      { id: 'upsc-photo', label: 'Foto Cuadrada Alta (350×350 px · 20–300 KB)' },
+      { id: 'upsc-sign', label: 'Firma Cuadrada (350×350 px · 20–300 KB)' },
+      { id: 'jee-neet-photo', label: 'Foto Examen / Carnet (276×354 px · 10–200 KB)' },
+      { id: 'passport-2x2', label: 'Pasaporte / Visado 2×2" (600×600 px · 20–240 KB)' },
+      { id: 'custom', label: 'Dimensiones y KB Personalizados' },
+    ],
+    widthLabel: 'Ancho (px)',
+    heightLabel: 'Alto (px)',
+    minKbLabel: 'Tamaño Mín. (KB)',
+    maxKbLabel: 'Tamaño Máx. (KB)',
+    formatLabel: 'Formato de Salida',
+    fitModeLegend: 'Encuadre y Ajuste',
+    fitCover: 'Llenar y Recortar (Exacto)',
+    fitContain: 'Encajar Completa (Fondo Blanco)',
+    zoomLabel: 'Zoom (%)',
+    panXLabel: 'Desplazamiento Horizontal (%)',
+    panYLabel: 'Desplazamiento Vertical (%)',
+    rotateLeft: 'Rotar −90°',
+    rotateRight: 'Rotar +90°',
+    flipH: 'Voltear Horizontal',
+    signatureModeLabel: 'Limpiar Tinta de Firma (Alto Contraste Blanco/Negro)',
+    nameDateToggle: 'Añadir Franja con Nombre y Fecha Abajo',
+    candidateNameLabel: 'Nombre Completo',
+    candidateDateLabel: 'Fecha de la Foto',
+    applyBtn: 'Optimizar al Peso Objetivo',
+    previewHeading: '3. Vista Previa y Verificación de Peso',
+    noImageMsg: 'Sube una imagen o pulsa "Cargar Foto de Ejemplo" para generar tu archivo.',
+    originalLabel: 'Original',
+    outputLabel: 'Salida Optimizada',
+    targetRangeLabel: 'Objetivo KB',
+    statusIdle: 'Esperando imagen',
+    downloadBtn: 'Descargar Archivo Listo',
+    clientMessages: {
+      samplePhotoLoaded: 'Foto de ejemplo cargada con preajuste.',
+      sampleSignLoaded: 'Firma de ejemplo cargada con limpieza activada.',
+      loaded: 'Imagen cargada',
+      invalidFile: 'Selecciona una imagen válida JPG, PNG, WebP o GIF.',
+      invalidDims: 'El ancho y alto deben estar entre 20 px y 3000 px.',
+      withinTarget: 'Cumple exactamente con el rango de KB y píxeles',
+      underMin: 'Por debajo del mínimo en calidad máxima',
+      overMaxPng: 'PNG es sin pérdida y supera el máximo — cambia a JPG para alcanzar KB estrictos.',
+      overMaxJpg: 'El tamaño mínimo supera el máximo; reduce las dimensiones en píxeles.',
+      exportReady: 'Listo para descargar',
+    },
+  },
+  fr: {
+    h1: 'Redimensionneur Photo et Signature d’Examen',
+    subtitle: 'Ajustez photos d’identité et signatures aux dimensions et Ko exacts (concours, visas, portails) — 100 % local sans aucun envoi serveur.',
+    privacyBadge: '100 % Local • Zéro Téléversement',
+    step1Heading: '1. Sélectionner Photo ou Signature',
+    dropTitle: 'Cliquez pour choisir une image ou déposez-la ici',
+    dropHint: 'Compatible JPG, PNG, WebP ou collage presse-papiers (Ctrl+V)',
+    samplePhotoBtn: 'Charger Photo Exemple',
+    sampleSignBtn: 'Charger Signature Exemple',
+    step2Heading: '2. Choisir un Préréglage Officiel',
+    presetLabel: 'Format Officiel Prédéfini',
+    presets: [
+      { id: 'ssc-photo', label: 'Photo Portail / Concours (200×230 px · 20–50 Ko)' },
+      { id: 'ssc-sign', label: 'Signature Compacte (140×60 px · 10–20 Ko)' },
+      { id: 'upsc-photo', label: 'Photo Carrée (350×350 px · 20–300 Ko)' },
+      { id: 'upsc-sign', label: 'Signature Carrée (350×350 px · 20–300 Ko)' },
+      { id: 'jee-neet-photo', label: 'Photo Identité / Examen (276×354 px · 10–200 Ko)' },
+      { id: 'passport-2x2', label: 'Passeport / Visa 2×2 po (600×600 px · 20–240 Ko)' },
+      { id: 'custom', label: 'Dimensions et Ko Personnalisés' },
+    ],
+    widthLabel: 'Largeur (px)',
+    heightLabel: 'Hauteur (px)',
+    minKbLabel: 'Taille Min (Ko)',
+    maxKbLabel: 'Taille Max (Ko)',
+    formatLabel: 'Format de Sortie',
+    fitModeLegend: 'Cadrage et Proportion',
+    fitCover: 'Remplir et Recadrer (Exact)',
+    fitContain: 'Ajuster Entièrement (Fond Blanc)',
+    zoomLabel: 'Zoom (%)',
+    panXLabel: 'Décalage Horizontal (%)',
+    panYLabel: 'Décalage Vertical (%)',
+    rotateLeft: 'Pivoter −90°',
+    rotateRight: 'Pivoter +90°',
+    flipH: 'Miroir Horizontal',
+    signatureModeLabel: 'Nettoyer l’Encre de Signature (Noir/Blanc Net)',
+    nameDateToggle: 'Ajouter Bandeau Nom & Date en Bas',
+    candidateNameLabel: 'Nom sur la Photo',
+    candidateDateLabel: 'Date de Prise de Vue',
+    applyBtn: 'Optimiser selon la Taille Ko',
+    previewHeading: '3. Aperçu en Direct et Contrôle Ko',
+    noImageMsg: 'Importez une image ou cliquez sur « Charger Photo Exemple » pour démarrer.',
+    originalLabel: 'Original',
+    outputLabel: 'Résultat Optimisé',
+    targetRangeLabel: 'Cible Ko',
+    statusIdle: 'En attente d’image',
+    downloadBtn: 'Télécharger le Fichier Prêt',
+    clientMessages: {
+      samplePhotoLoaded: 'Portrait exemple chargé avec le préréglage photo.',
+      sampleSignLoaded: 'Signature exemple chargée avec nettoyage actif.',
+      loaded: 'Image chargée',
+      invalidFile: 'Veuillez choisir une image valide JPG, PNG, WebP ou GIF.',
+      invalidDims: 'La largeur et la hauteur doivent être comprises entre 20 px et 3000 px.',
+      withinTarget: 'Conforme aux limites de Ko et pixels',
+      underMin: 'Inférieur au minimum à qualité maximale',
+      overMaxPng: 'Le PNG sans perte dépasse le maximum — passez en JPG pour viser un poids strict.',
+      overMaxJpg: 'Le poids minimal dépasse le maximum ; réduisez les dimensions en pixels.',
+      exportReady: 'Prêt au téléchargement',
+    },
+  },
+};
+
+const t = copy[lang];
+---
+
+<div class="tool-island" id="tool-exam-photo-signature-maker">
+  <header class="ep-header">
+    <span class="ep-badge">{t.privacyBadge}</span>
+    <h1>{t.h1}</h1>
+    <p class="ep-subtitle">{t.subtitle}</p>
+  </header>
+
+  <div class="ep-layout">
+    <section class="ep-panel" aria-labelledby="ep-step1-title">
+      <h2 id="ep-step1-title">{t.step1Heading}</h2>
+      <div class="ep-dropzone" id="ep-dropzone">
+        <input
+          type="file"
+          id="ep-file-input"
+          class="sr-only"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          aria-describedby="ep-drop-hint"
+        />
+        <label for="ep-file-input" class="ep-drop-label">
+          <strong>{t.dropTitle}</strong>
+          <span id="ep-drop-hint" class="ep-drop-hint">{t.dropHint}</span>
+        </label>
+      </div>
+
+      <div class="ep-btn-row">
+        <button type="button" class="ep-btn ep-btn-tonal" id="ep-sample-photo">{t.samplePhotoBtn}</button>
+        <button type="button" class="ep-btn ep-btn-tonal" id="ep-sample-sign">{t.sampleSignBtn}</button>
+      </div>
+
+      <h2 id="ep-step2-title" class="ep-subhead">{t.step2Heading}</h2>
+      <form id="ep-form" class="ep-form" aria-labelledby="ep-step2-title" novalidate>
+        <div class="ep-field">
+          <label for="ep-preset">{t.presetLabel}</label>
+          <select id="ep-preset" name="preset">
+            {t.presets.map((p) => <option value={p.id}>{p.label}</option>)}
+          </select>
+        </div>
+
+        <div class="ep-grid-2">
+          <div class="ep-field">
+            <label for="ep-width">{t.widthLabel}</label>
+            <input type="number" id="ep-width" name="width" min="20" max="3000" value="200" inputmode="numeric" required />
+          </div>
+          <div class="ep-field">
+            <label for="ep-height">{t.heightLabel}</label>
+            <input type="number" id="ep-height" name="height" min="20" max="3000" value="230" inputmode="numeric" required />
+          </div>
+        </div>
+
+        <div class="ep-grid-3">
+          <div class="ep-field">
+            <label for="ep-min-kb">{t.minKbLabel}</label>
+            <input type="number" id="ep-min-kb" name="minKb" min="1" max="5000" value="20" inputmode="numeric" required />
+          </div>
+          <div class="ep-field">
+            <label for="ep-max-kb">{t.maxKbLabel}</label>
+            <input type="number" id="ep-max-kb" name="maxKb" min="2" max="5000" value="50" inputmode="numeric" required />
+          </div>
+          <div class="ep-field">
+            <label for="ep-format">{t.formatLabel}</label>
+            <select id="ep-format" name="format">
+              <option value="image/jpeg">JPG</option>
+              <option value="image/webp">WebP</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="ep-fieldset">
+          <legend>{t.fitModeLegend}</legend>
+          <div class="ep-radio-row">
+            <label class="ep-choice">
+              <input type="radio" name="fitMode" value="cover" checked />
+              <span>{t.fitCover}</span>
+            </label>
+            <label class="ep-choice">
+              <input type="radio" name="fitMode" value="contain" />
+              <span>{t.fitContain}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="ep-grid-3">
+          <div class="ep-field">
+            <label for="ep-zoom">{t.zoomLabel}: <span id="ep-zoom-val">100%</span></label>
+            <input type="range" id="ep-zoom" min="50" max="250" value="100" />
+          </div>
+          <div class="ep-field">
+            <label for="ep-pan-x">{t.panXLabel}: <span id="ep-pan-x-val">0%</span></label>
+            <input type="range" id="ep-pan-x" min="-100" max="100" value="0" />
+          </div>
+          <div class="ep-field">
+            <label for="ep-pan-y">{t.panYLabel}: <span id="ep-pan-y-val">0%</span></label>
+            <input type="range" id="ep-pan-y" min="-100" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="ep-btn-row">
+          <button type="button" class="ep-btn ep-btn-outline" id="ep-rot-left">{t.rotateLeft}</button>
+          <button type="button" class="ep-btn ep-btn-outline" id="ep-rot-right">{t.rotateRight}</button>
+          <button type="button" class="ep-btn ep-btn-outline" id="ep-flip-h">{t.flipH}</button>
+        </div>
+
+        <div class="ep-checks">
+          <label class="ep-choice">
+            <input type="checkbox" id="ep-sign-clean" name="signClean" />
+            <span>{t.signatureModeLabel}</span>
+          </label>
+          <label class="ep-choice">
+            <input type="checkbox" id="ep-strip-enable" name="stripEnable" />
+            <span>{t.nameDateToggle}</span>
+          </label>
+        </div>
+
+        <div id="ep-strip-fields" class="ep-grid-2" style="display:none;">
+          <div class="ep-field">
+            <label for="ep-cand-name">{t.candidateNameLabel}</label>
+            <input type="text" id="ep-cand-name" name="candName" placeholder="AARAV SHARMA" maxlength="40" autocomplete="off" />
+          </div>
+          <div class="ep-field">
+            <label for="ep-cand-date">{t.candidateDateLabel}</label>
+            <input type="text" id="ep-cand-date" name="candDate" placeholder="25-11-2026" maxlength="20" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="ep-form-error" class="ep-error" role="alert" style="display:none;"></div>
+
+        <button type="submit" class="ep-btn ep-btn-primary ep-btn-full" id="ep-optimize-btn">{t.applyBtn}</button>
+      </form>
+    </section>
+
+    <section class="ep-panel ep-preview-panel" aria-labelledby="ep-step3-title">
+      <h2 id="ep-step3-title">{t.previewHeading}</h2>
+
+      <div class="ep-canvas-stage" id="ep-canvas-stage">
+        <p id="ep-empty-msg" class="ep-empty-msg">{t.noImageMsg}</p>
+        <canvas id="ep-canvas" style="display:none;"></canvas>
+      </div>
+
+      <div class="ep-stats-grid" role="status" aria-live="polite">
+        <div class="ep-stat-card">
+          <span class="ep-stat-label">{t.originalLabel}</span>
+          <strong class="ep-stat-val" id="ep-orig-meta">—</strong>
+        </div>
+        <div class="ep-stat-card">
+          <span class="ep-stat-label">{t.outputLabel}</span>
+          <strong class="ep-stat-val" id="ep-out-meta">—</strong>
+        </div>
+        <div class="ep-stat-card">
+          <span class="ep-stat-label">{t.targetRangeLabel}</span>
+          <strong class="ep-stat-val" id="ep-target-meta">20–50 KB</strong>
+        </div>
+      </div>
+
+      <div id="ep-status-banner" class="ep-status ep-status--idle" role="status" aria-live="polite">
+        {t.statusIdle}
+      </div>
+
+      <a
+        id="ep-download-link"
+        class="ep-btn ep-btn-primary ep-btn-full ep-download-disabled"
+        aria-disabled="true"
+        download="exam-ready-photo.jpg"
+      >
+        {t.downloadBtn}
+      </a>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="ep-i18n-data" set:html={JSON.stringify(t.clientMessages)} />
+
+<script is:inline>
+  (function () {
+    const msgs = JSON.parse(document.getElementById('ep-i18n-data')?.textContent || '{}');
+    const PRESETS = {
+      'ssc-photo': { w: 200, h: 230, minKb: 20, maxKb: 50, fmt: 'image/jpeg', sign: false },
+      'ssc-sign': { w: 140, h: 60, minKb: 10, maxKb: 20, fmt: 'image/jpeg', sign: true },
+      'upsc-photo': { w: 350, h: 350, minKb: 20, maxKb: 300, fmt: 'image/jpeg', sign: false },
+      'upsc-sign': { w: 350, h: 350, minKb: 20, maxKb: 300, fmt: 'image/jpeg', sign: true },
+      'jee-neet-photo': { w: 276, h: 354, minKb: 10, maxKb: 200, fmt: 'image/jpeg', sign: false },
+      'passport-2x2': { w: 600, h: 600, minKb: 20, maxKb: 240, fmt: 'image/jpeg', sign: false },
+    };
+
+    const fileInput = document.getElementById('ep-file-input');
+    const dropzone = document.getElementById('ep-dropzone');
+    const presetSel = document.getElementById('ep-preset');
+    const widthIn = document.getElementById('ep-width');
+    const heightIn = document.getElementById('ep-height');
+    const minKbIn = document.getElementById('ep-min-kb');
+    const maxKbIn = document.getElementById('ep-max-kb');
+    const formatSel = document.getElementById('ep-format');
+    const zoomIn = document.getElementById('ep-zoom');
+    const panXIn = document.getElementById('ep-pan-x');
+    const panYIn = document.getElementById('ep-pan-y');
+    const zoomVal = document.getElementById('ep-zoom-val');
+    const panXVal = document.getElementById('ep-pan-x-val');
+    const panYVal = document.getElementById('ep-pan-y-val');
+    const signCleanIn = document.getElementById('ep-sign-clean');
+    const stripEnableIn = document.getElementById('ep-strip-enable');
+    const stripFields = document.getElementById('ep-strip-fields');
+    const candNameIn = document.getElementById('ep-cand-name');
+    const candDateIn = document.getElementById('ep-cand-date');
+    const formEl = document.getElementById('ep-form');
+    const formError = document.getElementById('ep-form-error');
+    const canvas = document.getElementById('ep-canvas');
+    const emptyMsg = document.getElementById('ep-empty-msg');
+    const origMeta = document.getElementById('ep-orig-meta');
+    const outMeta = document.getElementById('ep-out-meta');
+    const targetMeta = document.getElementById('ep-target-meta');
+    const statusBanner = document.getElementById('ep-status-banner');
+    const downloadLink = document.getElementById('ep-download-link');
+
+    let sourceImg = null;
+    let sourceFileSize = 0;
+    let rotation = 0;
+    let flipH = false;
+    let lastObjectUrl = null;
+
+    function updateRangeReadouts() {
+      zoomVal.textContent = zoomIn.value + '%';
+      panXVal.textContent = panXIn.value + '%';
+      panYVal.textContent = panYIn.value + '%';
+    }
+
+    function updateTargetReadout() {
+      const minK = Number(minKbIn.value) || 0;
+      const maxK = Number(maxKbIn.value) || 0;
+      targetMeta.textContent = `${minK}–${maxK} KB`;
+    }
+
+    function setError(msg) {
+      if (!msg) {
+        formError.style.display = 'none';
+        formError.textContent = '';
+        widthIn.removeAttribute('aria-invalid');
+        heightIn.removeAttribute('aria-invalid');
+        return;
+      }
+      formError.style.display = 'block';
+      formError.textContent = msg;
+    }
+
+    function applyPreset(id) {
+      const p = PRESETS[id];
+      if (!p) return;
+      widthIn.value = String(p.w);
+      heightIn.value = String(p.h);
+      minKbIn.value = String(p.minKb);
+      maxKbIn.value = String(p.maxKb);
+      formatSel.value = p.fmt;
+      signCleanIn.checked = p.sign;
+      updateTargetReadout();
+      if (sourceImg) renderAndOptimize();
+    }
+
+    function loadImageFromCanvas(srcCanvas, labelMsg) {
+      srcCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          sourceImg = img;
+          sourceFileSize = blob.size;
+          rotation = 0;
+          flipH = false;
+          zoomIn.value = '100';
+          panXIn.value = '0';
+          panYIn.value = '0';
+          updateRangeReadouts();
+          origMeta.textContent = `${img.naturalWidth}×${img.naturalHeight} px · ${(blob.size / 1024).toFixed(1)} KB`;
+          renderAndOptimize();
+          URL.revokeObjectURL(url);
+          if (window.showToast && labelMsg) window.showToast(labelMsg);
+        };
+        img.src = url;
+      }, 'image/png');
+    }
+
+    function generateSamplePhoto() {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 560;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(240, 200, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.ellipse(240, 465, 165, 130, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SAMPLE PHOTO', 240, 520);
+      presetSel.value = 'ssc-photo';
+      applyPreset('ssc-photo');
+      loadImageFromCanvas(c, msgs.samplePhotoLoaded);
+    }
+
+    function generateSampleSignature() {
+      const c = document.createElement('canvas');
+      c.width = 420;
+      c.height = 180;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(45, 115);
+      ctx.bezierCurveTo(95, 35, 135, 145, 195, 65);
+      ctx.bezierCurveTo(225, 35, 250, 125, 315, 75);
+      ctx.lineTo(375, 92);
+      ctx.stroke();
+      presetSel.value = 'ssc-sign';
+      applyPreset('ssc-sign');
+      loadImageFromCanvas(c, msgs.sampleSignLoaded);
+    }
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        setError(msgs.invalidFile);
+        return;
+      }
+      setError('');
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        sourceImg = img;
+        sourceFileSize = file.size;
+        rotation = 0;
+        flipH = false;
+        zoomIn.value = '100';
+        panXIn.value = '0';
+        panYIn.value = '0';
+        updateRangeReadouts();
+        origMeta.textContent = `${img.naturalWidth}×${img.naturalHeight} px · ${(file.size / 1024).toFixed(1)} KB`;
+        renderAndOptimize();
+        URL.revokeObjectURL(url);
+        if (window.showToast) window.showToast(`${msgs.loaded}: ${file.name}`);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        setError(msgs.invalidFile);
+      };
+      img.src = url;
+    }
+
+    function drawProcessedToCanvas(w, h) {
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const hasStrip = stripEnableIn.checked && (candNameIn.value.trim() || candDateIn.value.trim());
+      const stripH = hasStrip ? Math.max(24, Math.round(h * 0.16)) : 0;
+      const imgH = h - stripH;
+
+      const rotRad = (rotation * Math.PI) / 180;
+      const swap = rotation % 180 !== 0;
+      const srcW = swap ? sourceImg.naturalHeight : sourceImg.naturalWidth;
+      const srcH = swap ? sourceImg.naturalWidth : sourceImg.naturalHeight;
+
+      const fitMode = document.querySelector('input[name="fitMode"]:checked')?.value || 'cover';
+      const baseScale =
+        fitMode === 'cover'
+          ? Math.max(w / srcW, imgH / srcH)
+          : Math.min(w / srcW, imgH / srcH);
+      const scale = baseScale * (Number(zoomIn.value) / 100);
+      const panX = (Number(panXIn.value) / 100) * (w * 0.5);
+      const panY = (Number(panYIn.value) / 100) * (imgH * 0.5);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, imgH);
+      ctx.clip();
+      ctx.translate(w / 2 + panX, imgH / 2 + panY);
+      ctx.rotate(rotRad);
+      ctx.scale(flipH ? -scale : scale, scale);
+      ctx.drawImage(sourceImg, -sourceImg.naturalWidth / 2, -sourceImg.naturalHeight / 2);
+      ctx.restore();
+
+      if (signCleanIn.checked) {
+        const imgData = ctx.getImageData(0, 0, w, imgH);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (lum > 168) {
+            d[i] = 255;
+            d[i + 1] = 255;
+            d[i + 2] = 255;
+          } else {
+            const v = Math.max(0, Math.round(lum * 0.45));
+            d[i] = v;
+            d[i + 1] = v;
+            d[i + 2] = v;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      if (hasStrip) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, imgH, w, stripH);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, imgH);
+        ctx.lineTo(w, imgH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        const fontPx = Math.max(9, Math.floor(stripH * 0.34));
+        ctx.font = `700 ${fontPx}px sans-serif`;
+        ctx.textAlign = 'center';
+        const nameTxt = candNameIn.value.trim().toUpperCase();
+        const dateTxt = candDateIn.value.trim();
+        if (nameTxt && dateTxt) {
+          ctx.fillText(nameTxt, w / 2, imgH + Math.round(stripH * 0.44), w - 8);
+          ctx.fillText(`DOP: ${dateTxt}`, w / 2, imgH + Math.round(stripH * 0.84), w - 8);
+        } else {
+          ctx.fillText(nameTxt || `DOP: ${dateTxt}`, w / 2, imgH + Math.round(stripH * 0.64), w - 8);
+        }
+      }
+    }
+
+    function canvasToBlobAsync(mime, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+    }
+
+    async function renderAndOptimize() {
+      if (!sourceImg) return;
+      const w = parseInt(widthIn.value, 10);
+      const h = parseInt(heightIn.value, 10);
+      if (isNaN(w) || isNaN(h) || w < 20 || h < 20 || w > 3000 || h > 3000) {
+        setError(msgs.invalidDims);
+        widthIn.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      setError('');
+      updateTargetReadout();
+
+      emptyMsg.style.display = 'none';
+      canvas.style.display = 'block';
+      drawProcessedToCanvas(w, h);
+
+      const minBytes = Math.max(1024, (Number(minKbIn.value) || 1) * 1024);
+      const maxBytes = Math.max(minBytes + 1024, (Number(maxKbIn.value) || 50) * 1024);
+      const mime = formatSel.value;
+
+      let bestBlob = await canvasToBlobAsync(mime, 0.92);
+      if (mime !== 'image/png' && bestBlob && bestBlob.size > maxBytes) {
+        let low = 0.05;
+        let high = 0.95;
+        let candidate = await canvasToBlobAsync(mime, low);
+        for (let i = 0; i < 10; i++) {
+          const mid = (low + high) / 2;
+          const b = await canvasToBlobAsync(mime, mid);
+          if (!b) break;
+          if (b.size <= maxBytes) {
+            candidate = b;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        bestBlob = candidate || bestBlob;
+      } else if (mime !== 'image/png' && bestBlob && bestBlob.size < minBytes) {
+        const highBlob = await canvasToBlobAsync(mime, 1.0);
+        if (highBlob && highBlob.size <= maxBytes) bestBlob = highBlob;
+      }
+
+      if (!bestBlob) return;
+      const kb = (bestBlob.size / 1024).toFixed(1);
+      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+      outMeta.textContent = `${w}×${h} px · ${kb} KB (${ext.toUpperCase()})`;
+
+      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+      lastObjectUrl = URL.createObjectURL(bestBlob);
+      downloadLink.href = lastObjectUrl;
+      downloadLink.download = `exam-${w}x${h}-${Math.round(bestBlob.size / 1024)}kb.${ext}`;
+      downloadLink.classList.remove('ep-download-disabled');
+      downloadLink.setAttribute('aria-disabled', 'false');
+
+      statusBanner.className = 'ep-status';
+      if (bestBlob.size >= minBytes && bestBlob.size <= maxBytes) {
+        statusBanner.classList.add('ep-status--ok');
+        statusBanner.textContent = `${msgs.withinTarget} (${kb} KB)`;
+      } else if (bestBlob.size < minBytes) {
+        statusBanner.classList.add('ep-status--warn');
+        statusBanner.textContent = `${msgs.underMin} (${kb} KB)`;
+      } else {
+        statusBanner.classList.add('ep-status--warn');
+        statusBanner.textContent = mime === 'image/png' ? msgs.overMaxPng : msgs.overMaxJpg;
+      }
+    }
+
+    presetSel.addEventListener('change', () => applyPreset(presetSel.value));
+    [widthIn, heightIn, minKbIn, maxKbIn].forEach((el) => {
+      el.addEventListener('input', () => {
+        presetSel.value = 'custom';
+        updateTargetReadout();
+      });
+      el.addEventListener('blur', () => {
+        if (sourceImg) renderAndOptimize();
+      });
+    });
+    formatSel.addEventListener('change', () => sourceImg && renderAndOptimize());
+    document.querySelectorAll('input[name="fitMode"]').forEach((r) => r.addEventListener('change', () => sourceImg && renderAndOptimize()));
+    [zoomIn, panXIn, panYIn].forEach((el) => {
+      el.addEventListener('input', () => {
+        updateRangeReadouts();
+        if (sourceImg) renderAndOptimize();
+      });
+    });
+    signCleanIn.addEventListener('change', () => sourceImg && renderAndOptimize());
+    stripEnableIn.addEventListener('change', () => {
+      stripFields.style.display = stripEnableIn.checked ? 'grid' : 'none';
+      if (sourceImg) renderAndOptimize();
+    });
+    [candNameIn, candDateIn].forEach((el) => el.addEventListener('input', () => sourceImg && renderAndOptimize()));
+
+    document.getElementById('ep-rot-left').addEventListener('click', () => {
+      rotation = (rotation + 270) % 360;
+      if (sourceImg) renderAndOptimize();
+    });
+    document.getElementById('ep-rot-right').addEventListener('click', () => {
+      rotation = (rotation + 90) % 360;
+      if (sourceImg) renderAndOptimize();
+    });
+    document.getElementById('ep-flip-h').addEventListener('click', () => {
+      flipH = !flipH;
+      if (sourceImg) renderAndOptimize();
+    });
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (sourceImg) renderAndOptimize();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) handleFile(f);
+          break;
+        }
+      }
+    });
+
+    document.getElementById('ep-sample-photo').addEventListener('click', generateSamplePhoto);
+    document.getElementById('ep-sample-sign').addEventListener('click', generateSampleSignature);
+    updateTargetReadout();
+  })();
+</script>
+
+<style>
+  #tool-exam-photo-signature-maker {
+    --ep-target: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  @media (pointer: coarse) {
+    #tool-exam-photo-signature-maker {
+      --ep-target: 44px;
+    }
+  }
+
+  .ep-header {
+    text-align: center;
+  }
+
+  .ep-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    margin-bottom: 10px;
+  }
+
+  .ep-header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    color: var(--md-sys-color-on-surface);
+    text-wrap: balance;
+  }
+
+  .ep-subtitle {
+    margin: 0 auto;
+    max-width: 68ch;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--md-sys-color-on-surface-variant);
+    text-wrap: pretty;
+  }
+
+  .ep-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 20px;
+    align-items: start;
+    container-type: inline-size;
+  }
+
+  @container (inline-size < 740px) {
+    .ep-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ep-panel {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: clamp(14px, 2.5vw, 22px);
+    min-width: 0;
+  }
+
+  .ep-panel h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .ep-subhead {
+    margin-top: 20px !important;
+  }
+
+  .ep-dropzone {
+    border: 2px dashed var(--md-sys-color-outline);
+    border-radius: 12px;
+    background: var(--md-sys-color-surface-container-lowest);
+    transition: border-color 0.2s, background-color 0.2s;
+    margin-bottom: 12px;
+  }
+
+  .ep-dropzone.dragover {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary-container);
+  }
+
+  .ep-drop-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 18px 14px;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .ep-drop-hint {
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .ep-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: max(40px, var(--ep-target));
+    padding: 8px 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: filter 0.15s ease;
+  }
+
+  .ep-btn-full {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .ep-btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .ep-btn-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .ep-btn-outline {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .ep-download-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .ep-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ep-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ep-field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .ep-field input[type='number'],
+  .ep-field input[type='text'],
+  .ep-field select {
+    width: 100%;
+    min-block-size: max(42px, var(--ep-target));
+    padding: 8px 10px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: 8px;
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font: inherit;
+    font-size: max(1rem, 1em);
+    box-sizing: border-box;
+  }
+
+  .ep-field input:user-invalid {
+    border-color: var(--md-sys-color-error);
+  }
+
+  .ep-field input[type='range'] {
+    width: 100%;
+    min-block-size: max(32px, var(--ep-target));
+    accent-color: var(--md-sys-color-primary);
+  }
+
+  .ep-grid-2,
+  .ep-grid-3 {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ep-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .ep-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  .ep-fieldset {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0;
+  }
+
+  .ep-fieldset legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 0 6px;
+  }
+
+  .ep-radio-row,
+  .ep-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .ep-checks {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ep-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: max(32px, var(--ep-target));
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+  }
+
+  .ep-choice input {
+    accent-color: var(--md-sys-color-primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .ep-error {
+    color: var(--md-sys-color-error);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .ep-canvas-stage {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-highest);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .ep-canvas-stage canvas {
+    max-inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--md-sys-color-outline);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .ep-empty-msg {
+    margin: 0;
+    text-align: center;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.92rem;
+  }
+
+  .ep-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ep-stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 0.88rem;
+  }
+
+  .ep-stat-label {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .ep-stat-val {
+    color: var(--md-sys-color-on-surface);
+    text-align: right;
+  }
+
+  .ep-status {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .ep-status--idle {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .ep-status--ok {
+    background: #dcfce7;
+    color: #14532d;
+    border-color: #86efac;
+  }
+
+  .ep-status--warn {
+    background: #fef3c7;
+    color: #78350f;
+    border-color: #fcd34d;
+  }
+
+  :global([data-theme='dark']) .ep-status--ok {
+    background: #14532d;
+    color: #dcfce7;
+    border-color: #22c55e;
+  }
+
+  :global([data-theme='dark']) .ep-status--warn {
+    background: #451a03;
+    color: #fef3c7;
+    border-color: #f59e0b;
+  }
+
+  @media (forced-colors: active) {
+    .ep-panel,
+    .ep-dropzone,
+    .ep-stat-card,
+    .ep-btn,
+    .ep-status {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

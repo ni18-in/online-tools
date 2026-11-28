@@ -1,0 +1,12 @@
+---
+import ToolLayout from '../../../../layouts/ToolLayout.astro';
+import ToolContentSection from '../../../../components/ToolContentSection.astro';
+import ExamPhotoTool from '../../../../components/tools/ExamPhotoTool.astro';
+import { getExamPhotoPageConfig } from '../../../../data/newToolsContent';
+
+const { seo, altLinks, guide } = getExamPhotoPageConfig('es');
+---
+<ToolLayout seo={seo} lang="es" altLinks={altLinks}>
+  <ExamPhotoTool lang="es" />
+  <ToolContentSection {...guide} />
+</ToolLayout>

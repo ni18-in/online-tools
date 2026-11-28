@@ -1,9 +1,11 @@
-const CACHE_NAME = 'online-tools-v4';
+const CACHE_NAME = 'online-tools-v5';
 const MAX_CACHE_ENTRIES = 120;
 
 const PRECACHE_URLS = [
   '/',
   '/tools/',
+  '/tools/exam-photo-signature-maker/',
+  '/tools/har-viewer-sanitizer/',
   '/blogs/',
   '/about/',
   '/privacy/',

@@ -341,6 +341,26 @@ export const tools: Tool[] = [
     applicationCategory: 'EducationalApplication',
     rating: { value: 4.9, count: 96 },
   },
+  {
+    slug: 'exam-photo-signature-maker',
+    name: 'Exam & Portal Photo + Signature Resizer',
+    description: 'Resize passport photos and signatures to exact pixels and target KB (SSC, UPSC, JEE, NEET, IBPS) with signature cleanup and Name/Date strip 100% offline in-browser.',
+    category: 'media',
+    schemaType: 'WebApplication',
+    applicationCategory: 'MultimediaApplication',
+    rating: { value: 4.9, count: 34 },
+    i18n: { es: 'redimensionador-foto-firma-examen', fr: 'redimensionneur-photo-signature-examen' },
+  },
+  {
+    slug: 'har-viewer-sanitizer',
+    name: 'HAR Network File Viewer & Token Sanitizer',
+    description: 'Inspect HTTP .har captures, analyze slow requests and status codes, copy cURL commands, and scrub JWTs, cookies, and API keys locally before sharing.',
+    category: 'developer',
+    schemaType: 'WebApplication',
+    applicationCategory: 'DeveloperApplication',
+    rating: { value: 4.9, count: 29 },
+    i18n: { es: 'visor-sanitizador-har', fr: 'visionneuse-assainisseur-har' },
+  },
 ];
 
 export interface ExternalCard {
@@ -383,6 +403,8 @@ export const homepageGrid: (string | ExternalCard)[] = [
   'cron-expression-builder',
   'regex-tester',
   'hash-calculator',
+  'exam-photo-signature-maker',
+  'har-viewer-sanitizer',
 ];
 
 // Order of tools shown in the homepage CollectionPage > ItemList JSON-LD (the curated 10).
@@ -860,6 +882,26 @@ export const TOOL_TRANSLATIONS: Record<
     fr: {
       name: 'Calculateur de Hash et Checksum',
       description: 'Calculez des empreintes cryptographiques (SHA-256, SHA-512, SHA-1, MD5) pour textes et fichiers. Confidentialité 100% locale sans aucun téléversement.'
+    }
+  },
+  'exam-photo-signature-maker': {
+    es: {
+      name: 'Redimensionador de Foto y Firma para Exámenes',
+      description: 'Ajusta fotos tipo pasaporte y firmas en píxeles y KB exactos (portales y exámenes) con limpieza de firma y franja de Nombre/Fecha 100 % en el navegador.'
+    },
+    fr: {
+      name: 'Redimensionneur Photo et Signature d’Examen',
+      description: 'Ajustez photos d’identité et signatures aux dimensions et Ko exacts (concours et portails) avec nettoyage de signature et bandeau Nom/Date 100 % local.'
+    }
+  },
+  'har-viewer-sanitizer': {
+    es: {
+      name: 'Visor de Archivos .HAR y Sanitizador de Tokens',
+      description: 'Inspecciona capturas HTTP .har, analiza latencias y estados, copia comandos cURL y elimina JWT, cookies y claves API localmente antes de compartir.'
+    },
+    fr: {
+      name: 'Visionneuse .HAR et Assainisseur de Jetons',
+      description: 'Inspectez des captures HTTP .har, analysez latences et statuts, copiez des commandes cURL et masquez JWT, cookies et clés API localement avant partage.'
     }
   }
 };

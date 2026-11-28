@@ -1,0 +1,12 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import ToolContentSection from '../../../components/ToolContentSection.astro';
+import HarViewerTool from '../../../components/tools/HarViewerTool.astro';
+import { getHarViewerPageConfig } from '../../../data/newToolsContent';
+
+const { seo, altLinks, guide } = getHarViewerPageConfig('en');
+---
+<ToolLayout seo={seo} lang="en" altLinks={altLinks}>
+  <HarViewerTool lang="en" />
+  <ToolContentSection {...guide} />
+</ToolLayout>

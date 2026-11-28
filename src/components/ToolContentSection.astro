@@ -23,7 +23,9 @@ export interface FaqItem {
 export interface Props {
   guideTitle: string;
   guideIntro: string;
+  stepsTitle?: string;
   steps?: Step[];
+  featuresTitle?: string;
   features?: Feature[];
   faqTitle?: string;
   faqs?: FaqItem[];
@@ -32,7 +34,9 @@ export interface Props {
 const {
   guideTitle,
   guideIntro,
+  stepsTitle = 'Step-by-Step Instructions',
   steps = [],
+  featuresTitle = 'Key Features & Benefits',
   features = [],
   faqTitle = 'Frequently Asked Questions',
   faqs = [],
@@ -47,7 +51,7 @@ const {
 
   {steps.length > 0 && (
     <div class="steps-block">
-      <h3 class="section-subtitle">Step-by-Step Instructions</h3>
+      <h3 class="section-subtitle">{stepsTitle}</h3>
       <ol class="steps-list">
         {steps.map((s, idx) => (
           <li class="step-card">
@@ -64,7 +68,7 @@ const {
 
   {features.length > 0 && (
     <div class="features-block">
-      <h3 class="section-subtitle">Key Features & Benefits</h3>
+      <h3 class="section-subtitle">{featuresTitle}</h3>
       <div class="features-grid">
         {features.map((f) => (
           <div class="feature-card">

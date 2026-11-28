@@ -1,0 +1,1438 @@
+---
+import { type Locale } from '../../data/i18n';
+
+export interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    h1: 'HAR Network File Viewer & Token Sanitizer',
+    subtitle: 'Inspect HTTP .har recordings, trace slow endpoints or errors, copy cURL commands, and scrub JWTs, cookies & API keys locally before sharing.',
+    privacyBadge: '100% Client-Side • Zero Uploads',
+    inputHeading: '1. Load or Paste a .HAR Capture',
+    dropTitle: 'Drop a .har or .json file here, or click to browse',
+    dropHint: 'Analyzed purely in your browser memory — safe for production logs containing tokens',
+    sampleBtn: 'Load Sample .HAR',
+    pasteToggleBtn: 'Paste Raw .HAR JSON',
+    clearBtn: 'Clear',
+    parseBtn: 'Parse .HAR JSON',
+    pastePlaceholder: 'Paste exported Chrome / Firefox / Edge DevTools .har JSON here...',
+    kpiRequests: 'Requests',
+    kpiSize: 'Transferred',
+    kpiTime: 'Total Span',
+    kpiErrors: '4xx / 5xx',
+    kpiSecrets: 'Secrets Found',
+    sanitizerHeading: '2. Privacy Sanitizer & Clean Export',
+    sanitizerLegend: 'Redaction Rules Before Sharing',
+    ruleHeaders: 'Redact sensitive headers (Authorization, Cookie, Set-Cookie, X-API-Key)',
+    ruleCookiesArr: 'Scrub request & response cookie arrays',
+    ruleQueryJwt: 'Mask JWTs (eyJ...) & secret query parameters in URLs',
+    ruleBodies: 'Strip response body text (reduces file size for bug tickets)',
+    previewSanitizedCheck: 'Preview redacted values in inspector below',
+    downloadCleanBtn: 'Download Sanitized .HAR',
+    filtersHeading: '3. Request Waterfall & Explorer',
+    tableCaption: 'HTTP Archive network requests',
+    searchLabel: 'Filter URL, Host, or Method',
+    searchPlaceholder: 'e.g., /api/auth or POST',
+    statusLabel: 'Status Filter',
+    statusAll: 'All Statuses',
+    status2xx: '2xx Success',
+    status3xx: '3xx Redirect',
+    statusErr: '4xx / 5xx Errors',
+    statusSlow: 'Slow (> 400 ms)',
+    typeLabel: 'Resource Type',
+    typeAll: 'All Types',
+    colMethod: 'Method',
+    colUrl: 'URL',
+    colStatus: 'Status',
+    colType: 'Type',
+    colSize: 'Size',
+    colTime: 'Duration & Timeline',
+    colAction: 'Inspect',
+    inspectBtn: 'Inspect',
+    inspectorHeading: 'Request Details',
+    copyCurlBtn: 'Copy as cURL',
+    tabReqHeaders: 'Request Headers',
+    tabResHeaders: 'Response Headers',
+    tabQuery: 'Query Params',
+    tabBody: 'Response Preview',
+    noSelection: 'Select a request row above to inspect headers, query parameters, or copy its cURL command.',
+    clientMessages: {
+      loadedFile: 'Loaded HAR capture',
+      loadedSample: 'Sample production .HAR loaded with Bearer JWT & session cookies.',
+      parseError: 'Invalid .HAR JSON: missing valid log.entries array.',
+      emptyResults: 'No requests match the active filters.',
+      redactedCountLabel: 'secrets redacted',
+      copiedCurl: 'cURL command copied to clipboard!',
+      noHeaders: 'No headers present for this entry.',
+      noQuery: 'No query parameters present.',
+      noBody: 'No response body text captured (or stripped by sanitizer).',
+    },
+  },
+  es: {
+    h1: 'Visor de Archivos .HAR y Sanitizador de Tokens',
+    subtitle: 'Inspecciona capturas HTTP .har, detecta peticiones lentas o errores, copia comandos cURL y elimina JWT, cookies y claves API localmente.',
+    privacyBadge: '100 % Local • Sin Subidas',
+    inputHeading: '1. Carga o Pega una Captura .HAR',
+    dropTitle: 'Suelta un archivo .har o .json aquí, o haz clic para explorar',
+    dropHint: 'Procesamiento íntegro en tu navegador — seguro para logs con credenciales',
+    sampleBtn: 'Cargar .HAR de Ejemplo',
+    pasteToggleBtn: 'Pegar JSON .HAR',
+    clearBtn: 'Limpiar',
+    parseBtn: 'Analizar JSON .HAR',
+    pastePlaceholder: 'Pega aquí el contenido JSON de tu archivo .har...',
+    kpiRequests: 'Peticiones',
+    kpiSize: 'Transferido',
+    kpiTime: 'Duración',
+    kpiErrors: 'Errores 4xx/5xx',
+    kpiSecrets: 'Secretos Hallados',
+    sanitizerHeading: '2. Sanitizador de Privacidad y Exportación',
+    sanitizerLegend: 'Reglas de Censura Antes de Compartir',
+    ruleHeaders: 'Censurar cabeceras sensibles (Authorization, Cookie, Set-Cookie, X-API-Key)',
+    ruleCookiesArr: 'Limpiar arreglos de cookies de petición y respuesta',
+    ruleQueryJwt: 'Ocultar tokens JWT (eyJ...) y parámetros secretos en URLs',
+    ruleBodies: 'Eliminar cuerpos de respuesta (reduce el tamaño del .har)',
+    previewSanitizedCheck: 'Previsualizar valores censurados en el inspector inferior',
+    downloadCleanBtn: 'Descargar .HAR Sanitizado',
+    filtersHeading: '3. Cascada de Peticiones y Explorador',
+    tableCaption: 'Lista de peticiones HTTP del archivo HAR',
+    searchLabel: 'Filtrar URL, Host o Método',
+    searchPlaceholder: 'ej., /api/auth o POST',
+    statusLabel: 'Filtro de Estado',
+    statusAll: 'Todos',
+    status2xx: '2xx Éxito',
+    status3xx: '3xx Redirección',
+    statusErr: 'Errores 4xx / 5xx',
+    statusSlow: 'Lentas (> 400 ms)',
+    typeLabel: 'Tipo de Recurso',
+    typeAll: 'Todos',
+    colMethod: 'Método',
+    colUrl: 'URL',
+    colStatus: 'Estado',
+    colType: 'Tipo',
+    colSize: 'Tamaño',
+    colTime: 'Duración y Línea',
+    colAction: 'Inspección',
+    inspectBtn: 'Ver',
+    inspectorHeading: 'Detalles de la Petición',
+    copyCurlBtn: 'Copiar como cURL',
+    tabReqHeaders: 'Cabeceras Petición',
+    tabResHeaders: 'Cabeceras Respuesta',
+    tabQuery: 'Parámetros Query',
+    tabBody: 'Vista Previa Respuesta',
+    noSelection: 'Selecciona una fila arriba para inspeccionar cabeceras, parámetros o copiar su comando cURL.',
+    clientMessages: {
+      loadedFile: 'Captura HAR cargada',
+      loadedSample: '.HAR de ejemplo cargado con JWT Bearer y cookies.',
+      parseError: 'JSON .HAR no válido: falta log.entries.',
+      emptyResults: 'Ninguna petición coincide con los filtros.',
+      redactedCountLabel: 'secretos censurados',
+      copiedCurl: '¡Comando cURL copiado al portapapeles!',
+      noHeaders: 'No hay cabeceras en esta entrada.',
+      noQuery: 'Sin parámetros de consulta.',
+      noBody: 'Sin cuerpo de respuesta guardado (o eliminado por el sanitizador).',
+    },
+  },
+  fr: {
+    h1: 'Visionneuse .HAR et Assainisseur de Jetons',
+    subtitle: 'Analysez vos captures HTTP .har, repérez les requêtes lentes ou erreurs, copiez en cURL et masquez JWT, cookies et clés API localement.',
+    privacyBadge: '100 % Local • Zéro Envoi',
+    inputHeading: '1. Charger ou Coller une Capture .HAR',
+    dropTitle: 'Déposez un fichier .har ou .json ici, ou cliquez pour parcourir',
+    dropHint: 'Analysé en mémoire dans votre navigateur — sûr pour les journaux contenant des jetons',
+    sampleBtn: 'Charger .HAR Exemple',
+    pasteToggleBtn: 'Coller JSON .HAR',
+    clearBtn: 'Effacer',
+    parseBtn: 'Analyser le .HAR',
+    pastePlaceholder: 'Collez ici le JSON exporté depuis Chrome / Firefox DevTools...',
+    kpiRequests: 'Requêtes',
+    kpiSize: 'Volume',
+    kpiTime: 'Durée Totale',
+    kpiErrors: 'Erreurs 4xx/5xx',
+    kpiSecrets: 'Secrets Détectés',
+    sanitizerHeading: '2. Assainisseur de Confidentialité et Export',
+    sanitizerLegend: 'Règles de Masquage Avant Partage',
+    ruleHeaders: 'Masquer en-têtes sensibles (Authorization, Cookie, Set-Cookie, X-API-Key)',
+    ruleCookiesArr: 'Nettoyer les tableaux cookies requête & réponse',
+    ruleQueryJwt: 'Masquer les JWT (eyJ...) et paramètres secrets dans l’URL',
+    ruleBodies: 'Supprimer les corps de réponse (allège le fichier pour un ticket)',
+    previewSanitizedCheck: 'Prévisualiser les valeurs masquées dans l’inspecteur',
+    downloadCleanBtn: 'Télécharger .HAR Assaini',
+    filtersHeading: '3. Chronologie et Explorateur de Requêtes',
+    tableCaption: 'Requêtes réseau de l’archive HTTP',
+    searchLabel: 'Filtrer URL, Hôte ou Méthode',
+    searchPlaceholder: 'ex. /api/auth ou POST',
+    statusLabel: 'Statut',
+    statusAll: 'Tous',
+    status2xx: '2xx Succès',
+    status3xx: '3xx Redirection',
+    statusErr: 'Erreurs 4xx / 5xx',
+    statusSlow: 'Lentes (> 400 ms)',
+    typeLabel: 'Type',
+    typeAll: 'Tous',
+    colMethod: 'Méthode',
+    colUrl: 'URL',
+    colStatus: 'Statut',
+    colType: 'Type',
+    colSize: 'Taille',
+    colTime: 'Durée & Barre',
+    colAction: 'Détails',
+    inspectBtn: 'Ouvrir',
+    inspectorHeading: 'Détails de la Requête',
+    copyCurlBtn: 'Copier en cURL',
+    tabReqHeaders: 'En-têtes Requête',
+    tabResHeaders: 'En-têtes Réponse',
+    tabQuery: 'Paramètres Query',
+    tabBody: 'Aperçu Réponse',
+    noSelection: 'Sélectionnez une requête ci-dessus pour inspecter les en-têtes ou copier sa commande cURL.',
+    clientMessages: {
+      loadedFile: 'Capture HAR chargée',
+      loadedSample: '.HAR exemple chargé avec JWT Bearer et cookies.',
+      parseError: 'JSON .HAR invalide : log.entries introuvable.',
+      emptyResults: 'Aucune requête ne correspond aux filtres.',
+      redactedCountLabel: 'secrets masqués',
+      copiedCurl: 'Commande cURL copiée dans le presse-papiers !',
+      noHeaders: 'Aucun en-tête pour cette entrée.',
+      noQuery: 'Aucun paramètre de requête.',
+      noBody: 'Aucun corps de réponse capturé (ou supprimé par l’assainisseur).',
+    },
+  },
+};
+
+const t = copy[lang];
+---
+
+<div class="tool-island" id="tool-har-viewer-sanitizer">
+  <header class="har-header">
+    <span class="har-badge">{t.privacyBadge}</span>
+    <h1>{t.h1}</h1>
+    <p class="har-subtitle">{t.subtitle}</p>
+  </header>
+
+  <section class="har-panel" aria-labelledby="har-step1-title">
+    <h2 id="har-step1-title">{t.inputHeading}</h2>
+    <div class="har-dropzone" id="har-dropzone">
+      <input type="file" id="har-file-input" class="sr-only" accept=".har,.json,application/json" aria-describedby="har-drop-hint" />
+      <label for="har-file-input" class="har-drop-label">
+        <strong>{t.dropTitle}</strong>
+        <span id="har-drop-hint" class="har-drop-hint">{t.dropHint}</span>
+      </label>
+    </div>
+
+    <div class="har-btn-row">
+      <button type="button" class="har-btn har-btn-primary" id="har-load-sample">{t.sampleBtn}</button>
+      <button type="button" class="har-btn har-btn-tonal" id="har-toggle-paste" aria-expanded="false" aria-controls="har-paste-box">{t.pasteToggleBtn}</button>
+      <button type="button" class="har-btn har-btn-outline" id="har-clear-btn">{t.clearBtn}</button>
+    </div>
+
+    <div id="har-paste-box" class="har-paste-box" style="display:none;">
+      <label for="har-raw-json" class="sr-only">{t.pastePlaceholder}</label>
+      <textarea
+        id="har-raw-json"
+        rows="5"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        placeholder={t.pastePlaceholder}
+      ></textarea>
+      <button type="button" class="har-btn har-btn-primary" id="har-parse-raw">{t.parseBtn}</button>
+    </div>
+
+    <div id="har-error-box" class="har-error" role="alert" style="display:none;"></div>
+  </section>
+
+  <section id="har-workspace" class="har-workspace" style="display:none;">
+    <div class="har-kpis" role="status" aria-live="polite">
+      <div class="har-kpi"><span class="har-kpi-lbl">{t.kpiRequests}</span><strong id="har-kpi-req">0</strong></div>
+      <div class="har-kpi"><span class="har-kpi-lbl">{t.kpiSize}</span><strong id="har-kpi-size">0 KB</strong></div>
+      <div class="har-kpi"><span class="har-kpi-lbl">{t.kpiTime}</span><strong id="har-kpi-time">0 ms</strong></div>
+      <div class="har-kpi"><span class="har-kpi-lbl">{t.kpiErrors}</span><strong id="har-kpi-err">0</strong></div>
+      <div class="har-kpi har-kpi--warn"><span class="har-kpi-lbl">{t.kpiSecrets}</span><strong id="har-kpi-sec">0</strong></div>
+    </div>
+
+    <section class="har-panel" aria-labelledby="har-step2-title">
+      <h2 id="har-step2-title">{t.sanitizerHeading}</h2>
+      <fieldset class="har-fieldset">
+        <legend>{t.sanitizerLegend}</legend>
+        <div class="har-rules">
+          <label class="har-check">
+            <input type="checkbox" id="rule-headers" checked />
+            <span>{t.ruleHeaders}</span>
+          </label>
+          <label class="har-check">
+            <input type="checkbox" id="rule-cookies" checked />
+            <span>{t.ruleCookiesArr}</span>
+          </label>
+          <label class="har-check">
+            <input type="checkbox" id="rule-query" checked />
+            <span>{t.ruleQueryJwt}</span>
+          </label>
+          <label class="har-check">
+            <input type="checkbox" id="rule-bodies" />
+            <span>{t.ruleBodies}</span>
+          </label>
+          <label class="har-check">
+            <input type="checkbox" id="preview-sanitized" checked />
+            <span>{t.previewSanitizedCheck}</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="har-export-row">
+        <span id="har-redacted-summary" class="har-redacted-pill" role="status"></span>
+        <button type="button" class="har-btn har-btn-primary" id="har-download-clean">{t.downloadCleanBtn}</button>
+      </div>
+    </section>
+
+    <section class="har-panel" aria-labelledby="har-step3-title">
+      <h2 id="har-step3-title">{t.filtersHeading}</h2>
+
+      <search>
+        <form id="har-filter-form" class="har-filters">
+          <div class="har-field har-field--grow">
+            <label for="har-search-input">{t.searchLabel}</label>
+            <input
+              type="search"
+              id="har-search-input"
+              name="q"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder={t.searchPlaceholder}
+            />
+          </div>
+          <div class="har-field">
+            <label for="har-status-filter">{t.statusLabel}</label>
+            <select id="har-status-filter" name="status">
+              <option value="all">{t.statusAll}</option>
+              <option value="2xx">{t.status2xx}</option>
+              <option value="3xx">{t.status3xx}</option>
+              <option value="err">{t.statusErr}</option>
+              <option value="slow">{t.statusSlow}</option>
+            </select>
+          </div>
+          <div class="har-field">
+            <label for="har-type-filter">{t.typeLabel}</label>
+            <select id="har-type-filter" name="type">
+              <option value="all">{t.typeAll}</option>
+              <option value="xhr">XHR / Fetch</option>
+              <option value="document">Document</option>
+              <option value="script">Script</option>
+              <option value="stylesheet">CSS</option>
+              <option value="image">Image</option>
+            </select>
+          </div>
+        </form>
+      </search>
+
+      <div tabindex="0" role="region" aria-labelledby="har-table-caption" class="har-table-wrapper">
+        <table
+          id="har-table"
+          style={`--l1:"${t.colMethod}";--l2:"${t.colUrl}";--l3:"${t.colStatus}";--l4:"${t.colType}";--l5:"${t.colSize}";--l6:"${t.colTime}";--l7:"${t.colAction}";`}
+        >
+          <caption id="har-table-caption" class="sr-only">{t.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.colMethod}</th>
+              <th scope="col">{t.colUrl}</th>
+              <th scope="col">{t.colStatus}</th>
+              <th scope="col">{t.colType}</th>
+              <th scope="col">{t.colSize}</th>
+              <th scope="col">{t.colTime}</th>
+              <th scope="col">{t.colAction}</th>
+            </tr>
+          </thead>
+          <tbody id="har-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="har-panel" aria-labelledby="har-inspector-title">
+      <div class="har-inspector-head">
+        <h2 id="har-inspector-title">{t.inspectorHeading}</h2>
+        <button type="button" class="har-btn har-btn-tonal" id="har-copy-curl" disabled>{t.copyCurlBtn}</button>
+      </div>
+      <p id="har-selected-url" class="har-selected-url">{t.noSelection}</p>
+
+      <div class="har-tabs" role="tablist" aria-label={t.inspectorHeading}>
+        <button type="button" class="har-tab active" role="tab" aria-selected="true" data-tab="req">{t.tabReqHeaders}</button>
+        <button type="button" class="har-tab" role="tab" aria-selected="false" data-tab="res">{t.tabResHeaders}</button>
+        <button type="button" class="har-tab" role="tab" aria-selected="false" data-tab="query">{t.tabQuery}</button>
+        <button type="button" class="har-tab" role="tab" aria-selected="false" data-tab="body">{t.tabBody}</button>
+      </div>
+
+      <pre id="har-inspector-body" class="har-pre" tabindex="0"></pre>
+    </section>
+  </section>
+</div>
+
+<script type="application/json" id="har-i18n-data" set:html={JSON.stringify({ msgs: t.clientMessages, inspectBtn: t.inspectBtn })} />
+
+<script is:inline>
+  (function () {
+    const cfg = JSON.parse(document.getElementById('har-i18n-data')?.textContent || '{}');
+    const msgs = cfg.msgs || {};
+
+    const SENSITIVE_HEADER_RE = /^(authorization|proxy-authorization|cookie|set-cookie|x-api-key|x-auth-token|x-access-token|x-csrf-token|x-xsrf-token|api-key)$/i;
+    const SECRET_PARAM_RE = /^(token|access_token|id_token|refresh_token|api_key|apikey|key|secret|password|passwd|auth|code|sig|signature|session|sid)$/i;
+    const JWT_RE = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}/g;
+    const BEARER_RE = /Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi;
+
+    const fileInput = document.getElementById('har-file-input');
+    const dropzone = document.getElementById('har-dropzone');
+    const togglePasteBtn = document.getElementById('har-toggle-paste');
+    const pasteBox = document.getElementById('har-paste-box');
+    const rawJsonEl = document.getElementById('har-raw-json');
+    const errorBox = document.getElementById('har-error-box');
+    const workspace = document.getElementById('har-workspace');
+    const tbody = document.getElementById('har-tbody');
+
+    const ruleHeaders = document.getElementById('rule-headers');
+    const ruleCookies = document.getElementById('rule-cookies');
+    const ruleQuery = document.getElementById('rule-query');
+    const ruleBodies = document.getElementById('rule-bodies');
+    const previewSanitized = document.getElementById('preview-sanitized');
+    const redactedSummary = document.getElementById('har-redacted-summary');
+
+    const searchInput = document.getElementById('har-search-input');
+    const statusFilter = document.getElementById('har-status-filter');
+    const typeFilter = document.getElementById('har-type-filter');
+    const copyCurlBtn = document.getElementById('har-copy-curl');
+    const selectedUrlEl = document.getElementById('har-selected-url');
+    const inspectorBody = document.getElementById('har-inspector-body');
+
+    let currentHar = null;
+    let sanitizedResult = null;
+    let sourceFilename = 'capture.har';
+    let selectedEntryIdx = -1;
+    let activeTab = 'req';
+
+    function showError(msg) {
+      if (!msg) {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+        return;
+      }
+      errorBox.style.display = 'block';
+      errorBox.textContent = msg;
+    }
+
+    function detectResourceType(entry) {
+      const rt = (entry._resourceType || '').toLowerCase();
+      if (rt) {
+        if (rt === 'fetch' || rt === 'xhr') return 'xhr';
+        return rt;
+      }
+      const mime = (entry.response?.content?.mimeType || '').toLowerCase();
+      if (mime.includes('json')) return 'xhr';
+      if (mime.includes('html')) return 'document';
+      if (mime.includes('javascript') || mime.includes('ecmascript')) return 'script';
+      if (mime.includes('css')) return 'stylesheet';
+      if (mime.startsWith('image/')) return 'image';
+      return 'other';
+    }
+
+    function sanitizeString(val) {
+      if (typeof val !== 'string') return { text: val, hits: 0 };
+      let hits = 0;
+      let out = val.replace(JWT_RE, () => {
+        hits++;
+        return '[REDACTED_JWT]';
+      });
+      out = out.replace(BEARER_RE, () => {
+        hits++;
+        return 'Bearer [REDACTED_TOKEN]';
+      });
+      return { text: out, hits };
+    }
+
+    function sanitizeUrl(urlStr) {
+      let hits = 0;
+      let cleaned = urlStr;
+      try {
+        const u = new URL(urlStr);
+        for (const [k, v] of u.searchParams.entries()) {
+          if (SECRET_PARAM_RE.test(k) || JWT_RE.test(v)) {
+            JWT_RE.lastIndex = 0;
+            u.searchParams.set(k, 'REDACTED');
+            hits++;
+          }
+        }
+        cleaned = u.toString();
+      } catch {
+        const res = sanitizeString(urlStr);
+        cleaned = res.text;
+        hits += res.hits;
+      }
+      return { url: cleaned, hits };
+    }
+
+    function buildSanitizedHar(har, opts) {
+      const clone = JSON.parse(JSON.stringify(har));
+      let redactedCount = 0;
+
+      for (const entry of clone.log?.entries || []) {
+        if (opts.headers) {
+          for (const h of entry.request?.headers || []) {
+            if (SENSITIVE_HEADER_RE.test(h.name || '')) {
+              h.value = '[REDACTED]';
+              redactedCount++;
+            } else {
+              const s = sanitizeString(h.value || '');
+              if (s.hits) {
+                h.value = s.text;
+                redactedCount += s.hits;
+              }
+            }
+          }
+          for (const h of entry.response?.headers || []) {
+            if (SENSITIVE_HEADER_RE.test(h.name || '')) {
+              h.value = '[REDACTED]';
+              redactedCount++;
+            } else {
+              const s = sanitizeString(h.value || '');
+              if (s.hits) {
+                h.value = s.text;
+                redactedCount += s.hits;
+              }
+            }
+          }
+        }
+
+        if (opts.cookies) {
+          for (const c of entry.request?.cookies || []) {
+            c.value = '[REDACTED]';
+            redactedCount++;
+          }
+          for (const c of entry.response?.cookies || []) {
+            c.value = '[REDACTED]';
+            redactedCount++;
+          }
+        }
+
+        if (opts.query) {
+          if (entry.request?.url) {
+            const u = sanitizeUrl(entry.request.url);
+            entry.request.url = u.url;
+            redactedCount += u.hits;
+          }
+          for (const q of entry.request?.queryString || []) {
+            if (SECRET_PARAM_RE.test(q.name || '') || JWT_RE.test(q.value || '')) {
+              JWT_RE.lastIndex = 0;
+              q.value = 'REDACTED';
+              redactedCount++;
+            }
+          }
+          if (entry.request?.postData?.text) {
+            const s = sanitizeString(entry.request.postData.text);
+            if (s.hits) {
+              entry.request.postData.text = s.text;
+              redactedCount += s.hits;
+            }
+          }
+        }
+
+        if (opts.stripBodies && entry.response?.content && 'text' in entry.response.content) {
+          delete entry.response.content.text;
+          delete entry.response.content.encoding;
+        }
+      }
+
+      return { har: clone, redactedCount };
+    }
+
+    function countDetectedSecrets(har) {
+      return buildSanitizedHar(har, { headers: true, cookies: true, query: true, stripBodies: false }).redactedCount;
+    }
+
+    function updateSanitization() {
+      if (!currentHar) return;
+      sanitizedResult = buildSanitizedHar(currentHar, {
+        headers: ruleHeaders.checked,
+        cookies: ruleCookies.checked,
+        query: ruleQuery.checked,
+        stripBodies: ruleBodies.checked,
+      });
+      redactedSummary.textContent = `${sanitizedResult.redactedCount} ${msgs.redactedCountLabel}`;
+      renderTable();
+      renderInspector();
+    }
+
+    function computeSpanAndStats(entries) {
+      let totalSize = 0;
+      let errCount = 0;
+      let minStart = Infinity;
+      let maxEnd = 0;
+      entries.forEach((e) => {
+        const size = Math.max(0, e.response?.content?.size || e.response?.bodySize || 0);
+        totalSize += size;
+        const st = e.response?.status || 0;
+        if (st >= 400) errCount++;
+        const start = Date.parse(e.startedDateTime || '') || 0;
+        const dur = Math.max(0, e.time || 0);
+        if (start > 0) {
+          if (start < minStart) minStart = start;
+          if (start + dur > maxEnd) maxEnd = start + dur;
+        }
+      });
+      const totalSpan = minStart < Infinity ? Math.max(0, Math.round(maxEnd - minStart)) : Math.round(entries.reduce((a, b) => a + (b.time || 0), 0));
+      return { totalSize, errCount, totalSpan, minStart: minStart < Infinity ? minStart : 0 };
+    }
+
+    function renderTable() {
+      if (!currentHar) return;
+      const sourceEntries = currentHar.log?.entries || [];
+      const activeEntries = (previewSanitized.checked && sanitizedResult ? sanitizedResult.har.log.entries : sourceEntries) || [];
+      const stats = computeSpanAndStats(sourceEntries);
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const sf = statusFilter.value;
+      const tf = typeFilter.value;
+
+      tbody.textContent = '';
+      let renderedCount = 0;
+
+      activeEntries.forEach((entry, idx) => {
+        const method = (entry.request?.method || 'GET').toUpperCase();
+        const url = entry.request?.url || '';
+        const status = entry.response?.status || 0;
+        const dur = Math.round(entry.time || 0);
+        const type = detectResourceType(entry);
+        const size = Math.max(0, entry.response?.content?.size || entry.response?.bodySize || 0);
+
+        if (q && !url.toLowerCase().includes(q) && !method.toLowerCase().includes(q) && !String(status).includes(q)) return;
+        if (sf === '2xx' && (status < 200 || status >= 300)) return;
+        if (sf === '3xx' && (status < 300 || status >= 400)) return;
+        if (sf === 'err' && status < 400) return;
+        if (sf === 'slow' && dur <= 400) return;
+        if (tf !== 'all' && type !== tf) return;
+
+        renderedCount++;
+        const tr = document.createElement('tr');
+        if (idx === selectedEntryIdx) tr.className = 'har-row-selected';
+
+        const tdMethod = document.createElement('td');
+        const mBadge = document.createElement('span');
+        mBadge.className = 'har-method';
+        mBadge.textContent = method;
+        tdMethod.appendChild(mBadge);
+
+        const tdUrl = document.createElement('td');
+        tdUrl.className = 'har-url-cell';
+        tdUrl.title = url;
+        tdUrl.textContent = url;
+
+        const tdStatus = document.createElement('td');
+        const sBadge = document.createElement('span');
+        sBadge.className = `har-status ${status >= 400 ? 'is-err' : status >= 300 ? 'is-warn' : 'is-ok'}`;
+        sBadge.textContent = status ? String(status) : '—';
+        tdStatus.appendChild(sBadge);
+
+        const tdType = document.createElement('td');
+        tdType.textContent = type;
+
+        const tdSize = document.createElement('td');
+        tdSize.textContent = size > 1024 ? `${(size / 1024).toFixed(1)} KB` : `${size} B`;
+
+        const tdTime = document.createElement('td');
+        tdTime.className = 'har-time-cell';
+        const span = Math.max(stats.totalSpan, 1);
+        const start = Date.parse(entry.startedDateTime || '') || stats.minStart;
+        const leftPct = Math.min(92, Math.max(0, ((start - stats.minStart) / span) * 100));
+        const widthPct = Math.min(100 - leftPct, Math.max(4, (dur / span) * 100));
+
+        const timeTxt = document.createElement('span');
+        timeTxt.textContent = `${dur} ms`;
+        const barTrack = document.createElement('span');
+        barTrack.className = 'har-wf-track';
+        barTrack.setAttribute('aria-hidden', 'true');
+        const barFill = document.createElement('span');
+        barFill.className = 'har-wf-fill';
+        barFill.style.marginInlineStart = `${leftPct.toFixed(1)}%`;
+        barFill.style.width = `${widthPct.toFixed(1)}%`;
+        barTrack.appendChild(barFill);
+        tdTime.appendChild(timeTxt);
+        tdTime.appendChild(barTrack);
+
+        const tdAction = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'har-btn har-btn-sm har-btn-tonal';
+        btn.textContent = cfg.inspectBtn || 'Inspect';
+        btn.addEventListener('click', () => {
+          selectedEntryIdx = idx;
+          renderTable();
+          renderInspector();
+        });
+        tdAction.appendChild(btn);
+
+        tr.append(tdMethod, tdUrl, tdStatus, tdType, tdSize, tdTime, tdAction);
+        tbody.appendChild(tr);
+      });
+
+      if (renderedCount === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.className = 'har-empty-row';
+        td.textContent = msgs.emptyResults;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function getActiveEntry() {
+      if (!currentHar || selectedEntryIdx < 0) return null;
+      const list = (previewSanitized.checked && sanitizedResult ? sanitizedResult.har.log.entries : currentHar.log.entries) || [];
+      return list[selectedEntryIdx] || null;
+    }
+
+    function renderInspector() {
+      const entry = getActiveEntry();
+      if (!entry) {
+        copyCurlBtn.disabled = true;
+        inspectorBody.textContent = '';
+        return;
+      }
+      copyCurlBtn.disabled = false;
+      selectedUrlEl.textContent = `${entry.request?.method || 'GET'} ${entry.request?.url || ''}`;
+
+      if (activeTab === 'req') {
+        const hdrs = entry.request?.headers || [];
+        inspectorBody.textContent = hdrs.length ? hdrs.map((h) => `${h.name}: ${h.value}`).join('\n') : msgs.noHeaders;
+      } else if (activeTab === 'res') {
+        const hdrs = entry.response?.headers || [];
+        inspectorBody.textContent = hdrs.length ? hdrs.map((h) => `${h.name}: ${h.value}`).join('\n') : msgs.noHeaders;
+      } else if (activeTab === 'query') {
+        const qs = entry.request?.queryString || [];
+        inspectorBody.textContent = qs.length ? qs.map((q) => `${q.name} = ${q.value}`).join('\n') : msgs.noQuery;
+      } else {
+        inspectorBody.textContent = entry.response?.content?.text || msgs.noBody;
+      }
+    }
+
+    function loadHarObject(obj, filename, toastText) {
+      if (!obj || !obj.log || !Array.isArray(obj.log.entries)) {
+        showError(msgs.parseError);
+        return;
+      }
+      showError('');
+      currentHar = obj;
+      sourceFilename = filename || 'capture.har';
+      selectedEntryIdx = obj.log.entries.length > 0 ? 0 : -1;
+
+      const entries = obj.log.entries;
+      const stats = computeSpanAndStats(entries);
+      document.getElementById('har-kpi-req').textContent = String(entries.length);
+      document.getElementById('har-kpi-size').textContent =
+        stats.totalSize > 1048576 ? `${(stats.totalSize / 1048576).toFixed(2)} MB` : `${(stats.totalSize / 1024).toFixed(1)} KB`;
+      document.getElementById('har-kpi-time').textContent = `${stats.totalSpan} ms`;
+      document.getElementById('har-kpi-err').textContent = String(stats.errCount);
+      document.getElementById('har-kpi-sec').textContent = String(countDetectedSecrets(obj));
+
+      workspace.style.display = 'flex';
+      updateSanitization();
+      if (window.showToast && toastText) window.showToast(toastText);
+    }
+
+    function loadSampleHar() {
+      const t0 = new Date('2026-11-28T10:00:00.000Z').getTime();
+      const sample = {
+        log: {
+          version: '1.2',
+          creator: { name: 'Chrome DevTools', version: '140.0' },
+          entries: [
+            {
+              startedDateTime: new Date(t0).toISOString(),
+              time: 84,
+              _resourceType: 'document',
+              request: {
+                method: 'GET',
+                url: 'https://app.example.com/dashboard',
+                headers: [{ name: 'Host', value: 'app.example.com' }, { name: 'Cookie', value: 'session_id=s3cr3t_cookie_val; theme=dark' }],
+                queryString: [],
+                cookies: [{ name: 'session_id', value: 's3cr3t_cookie_val' }],
+              },
+              response: {
+                status: 200,
+                headers: [{ name: 'Content-Type', value: 'text/html; charset=utf-8' }],
+                cookies: [],
+                content: { size: 18420, mimeType: 'text/html', text: '<!doctype html><html>...</html>' },
+              },
+            },
+            {
+              startedDateTime: new Date(t0 + 60).toISOString(),
+              time: 465,
+              _resourceType: 'xhr',
+              request: {
+                method: 'POST',
+                url: 'https://api.example.com/v2/auth/token?api_key=sk_live_demo_99887766',
+                headers: [
+                  { name: 'Authorization', value: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzQyIiwicm9sZSI6ImFkbWluIn0.demoSignatureHashValue123' },
+                  { name: 'x-api-key', value: 'key_prod_abcdef123456' },
+                  { name: 'Content-Type', value: 'application/json' },
+                ],
+                queryString: [{ name: 'api_key', value: 'sk_live_demo_99887766' }],
+                cookies: [],
+                postData: { mimeType: 'application/json', text: '{"scope":"read:projects"}' },
+              },
+              response: {
+                status: 200,
+                headers: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Set-Cookie', value: 'refresh_tok=xyz987abc; HttpOnly' }],
+                cookies: [{ name: 'refresh_tok', value: 'xyz987abc' }],
+                content: { size: 1420, mimeType: 'application/json', text: '{"ok":true,"workspace":"prod"}' },
+              },
+            },
+            {
+              startedDateTime: new Date(t0 + 210).toISOString(),
+              time: 520,
+              _resourceType: 'xhr',
+              request: {
+                method: 'GET',
+                url: 'https://api.example.com/v2/billing/invoices?limit=20',
+                headers: [{ name: 'Authorization', value: 'Bearer expired_tok_7711' }],
+                queryString: [{ name: 'limit', value: '20' }],
+                cookies: [],
+              },
+              response: {
+                status: 401,
+                headers: [{ name: 'Content-Type', value: 'application/json' }],
+                cookies: [],
+                content: { size: 210, mimeType: 'application/json', text: '{"error":"unauthorized"}' },
+              },
+            },
+            {
+              startedDateTime: new Date(t0 + 120).toISOString(),
+              time: 42,
+              _resourceType: 'stylesheet',
+              request: { method: 'GET', url: 'https://cdn.example.com/assets/app.css', headers: [], queryString: [], cookies: [] },
+              response: { status: 200, headers: [{ name: 'Content-Type', value: 'text/css' }], cookies: [], content: { size: 24500, mimeType: 'text/css' } },
+            },
+          ],
+        },
+      };
+      loadHarObject(sample, 'sample-session.har', msgs.loadedSample);
+    }
+
+    function readHarFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target.result || ''));
+          loadHarObject(parsed, file.name, `${msgs.loadedFile}: ${file.name}`);
+        } catch {
+          showError(msgs.parseError);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', (e) => e.target.files?.[0] && readHarFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) readHarFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('har-load-sample').addEventListener('click', loadSampleHar);
+    togglePasteBtn.addEventListener('click', () => {
+      const open = pasteBox.style.display === 'none';
+      pasteBox.style.display = open ? 'flex' : 'none';
+      togglePasteBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.getElementById('har-parse-raw').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(rawJsonEl.value || '');
+        loadHarObject(parsed, 'pasted.har', msgs.loadedFile);
+      } catch {
+        showError(msgs.parseError);
+      }
+    });
+    document.getElementById('har-clear-btn').addEventListener('click', () => {
+      currentHar = null;
+      sanitizedResult = null;
+      selectedEntryIdx = -1;
+      rawJsonEl.value = '';
+      workspace.style.display = 'none';
+      showError('');
+    });
+
+    [ruleHeaders, ruleCookies, ruleQuery, ruleBodies, previewSanitized].forEach((el) =>
+      el.addEventListener('change', updateSanitization)
+    );
+    [searchInput, statusFilter, typeFilter].forEach((el) => {
+      el.addEventListener('input', renderTable);
+      el.addEventListener('change', renderTable);
+    });
+    document.getElementById('har-filter-form').addEventListener('submit', (e) => e.preventDefault());
+
+    document.getElementById('har-download-clean').addEventListener('click', () => {
+      if (!sanitizedResult) return;
+      const blob = new Blob([JSON.stringify(sanitizedResult.har, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sanitized-${sourceFilename.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.querySelectorAll('#tool-har-viewer-sanitizer .har-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        document.querySelectorAll('#tool-har-viewer-sanitizer .har-tab').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabBtn.classList.add('active');
+        tabBtn.setAttribute('aria-selected', 'true');
+        activeTab = tabBtn.getAttribute('data-tab') || 'req';
+        renderInspector();
+      });
+    });
+
+    copyCurlBtn.addEventListener('click', () => {
+      const entry = getActiveEntry();
+      if (!entry?.request) return;
+      const parts = [`curl -X ${entry.request.method || 'GET'} '${entry.request.url}'`];
+      for (const h of entry.request.headers || []) {
+        if (/^:/.test(h.name) || /^host$/i.test(h.name) || /^content-length$/i.test(h.name)) continue;
+        parts.push(`  -H '${h.name}: ${String(h.value).replace(/'/g, "'\\''")}'`);
+      }
+      if (entry.request.postData?.text) {
+        parts.push(`  --data-raw '${String(entry.request.postData.text).replace(/'/g, "'\\''")}'`);
+      }
+      navigator.clipboard?.writeText(parts.join(' \\\n')).then(() => {
+        if (window.showToast) window.showToast(msgs.copiedCurl);
+      });
+    });
+  })();
+</script>
+
+<style>
+  #tool-har-viewer-sanitizer {
+    --har-target: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  @media (pointer: coarse) {
+    #tool-har-viewer-sanitizer {
+      --har-target: 44px;
+    }
+  }
+
+  .har-header {
+    text-align: center;
+  }
+
+  .har-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    margin-bottom: 10px;
+  }
+
+  .har-header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    color: var(--md-sys-color-on-surface);
+    text-wrap: balance;
+  }
+
+  .har-subtitle {
+    margin: 0 auto;
+    max-width: 68ch;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--md-sys-color-on-surface-variant);
+    text-wrap: pretty;
+  }
+
+  .har-panel {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: clamp(14px, 2.5vw, 22px);
+    min-width: 0;
+  }
+
+  .har-panel h2 {
+    margin: 0 0 12px;
+    font-size: 1.12rem;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .har-workspace {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .har-dropzone {
+    border: 2px dashed var(--md-sys-color-outline);
+    border-radius: 12px;
+    background: var(--md-sys-color-surface-container-lowest);
+    margin-bottom: 12px;
+  }
+
+  .har-dropzone.dragover {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary-container);
+  }
+
+  .har-drop-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 18px 14px;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .har-drop-hint {
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .har-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .har-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: max(40px, var(--har-target));
+    padding: 8px 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .har-btn-sm {
+    min-block-size: max(32px, var(--har-target));
+    padding: 4px 12px;
+    font-size: 0.82rem;
+  }
+
+  .har-btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .har-btn-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .har-btn-outline {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .har-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .har-paste-box {
+    margin-top: 12px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .har-paste-box textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+  }
+
+  .har-error {
+    margin-top: 10px;
+    color: var(--md-sys-color-error);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .har-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+  }
+
+  .har-kpi {
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .har-kpi-lbl {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .har-kpi strong {
+    font-size: 1.25rem;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .har-kpi--warn strong {
+    color: var(--md-sys-color-primary);
+  }
+
+  .har-fieldset {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0 0 12px;
+  }
+
+  .har-fieldset legend {
+    padding: 0 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .har-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .har-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: max(32px, var(--har-target));
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+  }
+
+  .har-check input {
+    accent-color: var(--md-sys-color-primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .har-export-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .har-redacted-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .har-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .har-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+  }
+
+  .har-field--grow {
+    flex: 1 1 220px;
+  }
+
+  .har-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .har-field input,
+  .har-field select {
+    min-block-size: max(42px, var(--har-target));
+    padding: 8px 10px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: 8px;
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  .har-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: 460px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 12px;
+    background: var(--md-sys-color-surface-container-lowest);
+    container-type: inline-size;
+  }
+
+  #har-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.88rem;
+  }
+
+  #har-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  #har-table th {
+    text-align: left;
+    padding: 10px 10px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    white-space: nowrap;
+  }
+
+  #har-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+    vertical-align: middle;
+  }
+
+  :global(.har-row-selected) td {
+    background: var(--md-sys-color-surface-container);
+  }
+
+  :global(.har-url-cell) {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+  }
+
+  :global(.har-method) {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  :global(.har-status) {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  :global(.har-status.is-ok) {
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  :global(.har-status.is-warn) {
+    background: #fef3c7;
+    color: #78350f;
+  }
+
+  :global(.har-status.is-err) {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  :global([data-theme='dark']) :global(.har-status.is-ok) {
+    background: #14532d;
+    color: #dcfce7;
+  }
+
+  :global([data-theme='dark']) :global(.har-status.is-warn) {
+    background: #451a03;
+    color: #fef3c7;
+  }
+
+  :global([data-theme='dark']) :global(.har-status.is-err) {
+    background: #7f1d1d;
+    color: #fee2e2;
+  }
+
+  :global(.har-time-cell) {
+    min-width: 110px;
+  }
+
+  :global(.har-wf-track) {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 4px;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container-high);
+    overflow: hidden;
+  }
+
+  :global(.har-wf-fill) {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--md-sys-color-primary);
+  }
+
+  :global(.har-empty-row) {
+    text-align: center;
+    padding: 20px !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+
+  @container (inline-size < 600px) {
+    #har-table,
+    #har-table thead,
+    #har-table tbody,
+    #har-table tr,
+    #har-table th,
+    #har-table td {
+      display: block;
+    }
+
+    #har-table thead {
+      display: none;
+    }
+
+    #har-table tr {
+      margin: 10px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: var(--md-sys-color-surface-container-low);
+    }
+
+    #har-table td {
+      border-bottom: none;
+      padding: 5px 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    #har-table td:nth-child(1)::before { content: var(--l1) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+    #har-table td:nth-child(2)::before { content: var(--l2) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+    #har-table td:nth-child(3)::before { content: var(--l3) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+    #har-table td:nth-child(4)::before { content: var(--l4) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+    #har-table td:nth-child(5)::before { content: var(--l5) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+    #har-table td:nth-child(6)::before { content: var(--l6) ": "; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
+  }
+
+  .har-inspector-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .har-selected-url {
+    margin: 6px 0 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.84rem;
+    color: var(--md-sys-color-on-surface-variant);
+    overflow-wrap: anywhere;
+  }
+
+  .har-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .har-tab {
+    min-block-size: max(36px, var(--har-target));
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .har-tab.active {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-color: var(--md-sys-color-primary);
+  }
+
+  .har-pre {
+    margin: 0;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .har-panel,
+    .har-dropzone,
+    .har-kpi,
+    .har-btn,
+    .har-tab,
+    .har-table-wrapper {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>
